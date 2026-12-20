@@ -116,7 +116,7 @@ class PruneJobs
                 break;
             }
 
-            $lastId = (int) $rows->last()?->id;
+            $lastId = (int) $rows->last()->id;
             $ids = $rows->reject(fn (TrackedJob $job) => isset($keep[$job->uuid]))->pluck('id')->all();
 
             if ($ids !== []) {

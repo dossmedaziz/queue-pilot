@@ -5,9 +5,11 @@ namespace Dossmedaziz\QueuePilot\Actions;
 use Dossmedaziz\QueuePilot\JobStatus;
 use Dossmedaziz\QueuePilot\Models\TrackedJob;
 use Dossmedaziz\QueuePilot\Support\RetryPayload;
+use Dossmedaziz\QueuePilot\Support\Savepoint;
 use Dossmedaziz\QueuePilot\Support\SerializedParser;
 use Dossmedaziz\QueuePilot\Support\Truncator;
 use Illuminate\Contracts\Foundation\Application;
+use Illuminate\Queue\DatabaseQueue;
 use Illuminate\Queue\QueueManager;
 use Illuminate\Support\Str;
 use Throwable;
@@ -93,10 +95,15 @@ class Requeuer
 
         try {
             $connectionInstance = $this->queue->connection($connection);
-            $connectionInstance->pushRaw($json, $queue, $retry->optionsFor($connectionInstance, $queue, $json));
+            $push = fn () => $connectionInstance->pushRaw($json, $queue, $retry->optionsFor($connectionInstance, $queue, $json));
+
+            // A failed insert into a database queue must not abort an open transaction.
+            $connectionInstance instanceof DatabaseQueue
+                ? Savepoint::run($connectionInstance->getDatabase(), $push)
+                : $push();
         } catch (Throwable $e) {
             // Undo the tracking change: nothing was queued.
-            if ($keepUuid && $previous !== null) {
+            if ($previous !== null) {
                 $copy->forceFill($previous)->save();
             } else {
                 $copy->delete();

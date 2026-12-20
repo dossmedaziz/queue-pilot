@@ -2,8 +2,8 @@
 
 namespace Dossmedaziz\QueuePilot\Support;
 
+use Illuminate\Contracts\Database\Query\Expression;
 use Illuminate\Database\Connection;
-use Illuminate\Database\Query\Expression;
 
 /**
  * Driver-specific SQL fragments used by aggregate queries.

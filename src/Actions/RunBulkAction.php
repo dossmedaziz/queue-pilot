@@ -5,8 +5,11 @@ namespace Dossmedaziz\QueuePilot\Actions;
 use Dossmedaziz\QueuePilot\Jobs\ProcessBulkAction;
 use Dossmedaziz\QueuePilot\Models\TrackedJob;
 use Dossmedaziz\QueuePilot\Support\AuditLog;
+use Dossmedaziz\QueuePilot\Support\Savepoint;
 use Illuminate\Contracts\Bus\Dispatcher as BusDispatcher;
 use Illuminate\Support\Facades\Bus;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 use Psr\Log\LoggerInterface;
 use Throwable;
 
@@ -31,7 +34,12 @@ class RunBulkAction
      */
     public function handle(BulkAction $action, iterable $uuids, array $context = []): BulkOutcome
     {
-        $uuids = array_values(array_unique(is_array($uuids) ? $uuids : iterator_to_array($uuids, false)));
+        // Anything that is not a UUID cannot match a job (and PostgreSQL's
+        // uuid column would reject it).
+        $uuids = array_values(array_unique(array_filter(
+            is_array($uuids) ? $uuids : iterator_to_array($uuids, false),
+            fn (string $uuid) => Str::isUuid($uuid),
+        )));
         $threshold = max(1, (int) config('queue-pilot.bulk.batch_threshold', 100));
 
         if (count($uuids) > $threshold) {
@@ -92,17 +100,19 @@ class RunBulkAction
         $queue = config('queue-pilot.bulk.queue');
 
         $jobs = array_map(
-            fn (array $chunk) => new ProcessBulkAction($action, array_values($chunk)),
+            fn (array $chunk) => new ProcessBulkAction($action, $chunk),
             array_chunk($uuids, $chunkSize),
         );
 
         try {
-            $batch = Bus::batch($jobs)
+            $pending = Bus::batch($jobs)
                 ->name('QueuePilot: '.$action->value.' '.number_format(count($uuids)).' jobs')
                 ->allowFailures()
                 ->when(is_string($connection) && $connection !== '', fn ($pending) => $pending->onConnection($connection))
-                ->when(is_string($queue) && $queue !== '', fn ($pending) => $pending->onQueue($queue))
-                ->dispatch();
+                ->when(is_string($queue) && $queue !== '', fn ($pending) => $pending->onQueue($queue));
+
+            // If job_batches is missing, don't abort a transaction the caller has open.
+            $batch = Savepoint::run(DB::connection(config('queue.batching.database')), fn () => $pending->dispatch());
 
             return new BulkOutcome($action, count($uuids), batchId: $batch->id, queued: true);
         } catch (Throwable $e) {

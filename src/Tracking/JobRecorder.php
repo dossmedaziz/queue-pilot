@@ -7,6 +7,7 @@ use DateInterval;
 use DateTimeInterface;
 use Dossmedaziz\QueuePilot\JobStatus;
 use Dossmedaziz\QueuePilot\Models\TrackedJob;
+use Dossmedaziz\QueuePilot\Support\Savepoint;
 use Dossmedaziz\QueuePilot\Support\Truncator;
 use Illuminate\Contracts\Config\Repository as Config;
 use Illuminate\Contracts\Queue\Job;
@@ -72,11 +73,11 @@ class JobRecorder
             ];
 
             try {
-                TrackedJob::query()->insert($this->withTimestamps($queuedFacts + [
+                $this->attempt(fn () => TrackedJob::query()->insert($this->withTimestamps($queuedFacts + [
                     'uuid' => $payload->uuid(),
                     'status' => ($isDelayed ? JobStatus::Delayed : JobStatus::Queued)->value,
                     'attempts' => 0,
-                ]));
+                ])));
             } catch (UniqueConstraintViolationException) {
                 // A worker picked the job up before this listener ran: keep the
                 // status it recorded and only fill in the "queued" facts.
@@ -154,7 +155,8 @@ class JobRecorder
                 'memory_peak' => memory_get_peak_usage(true),
             ]);
 
-            $this->metrics->record($this->queueName($event->connectionName, $job->getQueue()), $this->jobClassOf($job), $now, $runtime ?? 0, failed: false);
+            // A metrics failure must not undo the job's own row.
+            $this->safely(fn () => $this->metrics->record($this->queueName($event->connectionName, $job->getQueue()), $this->jobClassOf($job), $now, $runtime ?? 0, failed: false));
         });
     }
 
@@ -173,7 +175,7 @@ class JobRecorder
 
             $this->forgetStart($uuid);
 
-            $this->metrics->record($this->queueName($event->connectionName, $event->job->getQueue()), $this->jobClassOf($event->job), $now, 0, failed: true);
+            $this->safely(fn () => $this->metrics->record($this->queueName($event->connectionName, $event->job->getQueue()), $this->jobClassOf($event->job), $now, 0, failed: true));
         });
     }
 
@@ -281,7 +283,7 @@ class JobRecorder
         }
 
         try {
-            TrackedJob::query()->insert($this->withTimestamps($attributes + [
+            $this->attempt(fn () => TrackedJob::query()->insert($this->withTimestamps($attributes + [
                 'uuid' => $uuid,
                 'connection' => $connection,
                 'queue' => $queue,
@@ -291,13 +293,16 @@ class JobRecorder
                 'payload' => $this->storablePayload($payload->raw),
                 'tags' => $this->encodeTags($payload->tags()),
                 'queued_at' => $this->date($payload->createdAt()),
-            ]));
+            ])));
         } catch (UniqueConstraintViolationException) {
             // Inserted concurrently (or the UPDATE matched but changed nothing).
             TrackedJob::query()->where('uuid', $uuid)->update($attributes);
         }
     }
 
+    /**
+     * @param  Closure(): mixed  $callback
+     */
     protected function safely(Closure $callback): void
     {
         if (! $this->config->get('queue-pilot.enabled', true)) {
@@ -305,7 +310,7 @@ class JobRecorder
         }
 
         try {
-            $callback();
+            $this->attempt($callback);
         } catch (Throwable $e) {
             try {
                 $this->logger->error('[QueuePilot] Failed to record job event: '.$e->getMessage(), [
@@ -315,6 +320,20 @@ class JobRecorder
                 // Never let logging failures bubble up into the worker.
             }
         }
+    }
+
+    /**
+     * Run statements that may fail without aborting a transaction the job
+     * (or the code dispatching it) has open; see Savepoint.
+     *
+     * @template TResult
+     *
+     * @param  Closure(): TResult  $callback
+     * @return TResult
+     */
+    protected function attempt(Closure $callback): mixed
+    {
+        return Savepoint::run((new TrackedJob)->getConnection(), $callback);
     }
 
     protected function ignored(JobPayload $payload, string $queue): bool
@@ -378,7 +397,7 @@ class JobRecorder
     }
 
     /**
-     * @param  list<string>  $tags
+     * @param  array<array-key, string>  $tags
      */
     protected function encodeTags(array $tags): string
     {

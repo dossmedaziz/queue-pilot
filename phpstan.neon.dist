@@ -1,0 +1,23 @@
+includes:
+    - vendor/larastan/larastan/extension.neon
+
+parameters:
+    level: 6
+    paths:
+        - src
+        - config
+        - database
+        - routes
+    tmpDir: build/phpstan
+
+    # The config file is the one place env() belongs.
+    configDirectories:
+        - config
+
+    ignoreErrors:
+        # QueuePilot supports Laravel 11-13 but is analysed against one version:
+        # checks for methods/properties that only some versions have look
+        # redundant to PHPStan.
+        -
+            identifier: function.alreadyNarrowedType
+            message: '#^Call to function (method|property)_exists\(\) #'

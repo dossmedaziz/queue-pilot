@@ -26,7 +26,7 @@ class RetryCommand extends Command
     {
         $queue = $this->option('queue');
 
-        if ($queue !== null && (! is_string($queue) || trim($queue) === '')) {
+        if ($queue !== null && trim($queue) === '') {
             $this->components->error('The --queue option needs a queue name.');
 
             return self::INVALID;

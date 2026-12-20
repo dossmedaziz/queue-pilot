@@ -59,7 +59,7 @@ it('works with the legacy auto-increment failer', function () {
         $table->timestamp('failed_at')->useCurrent();
     });
 
-    app()->instance('queue.failer', new DatabaseFailedJobProvider(app('db'), 'testing', 'legacy_failed_jobs'));
+    app()->instance('queue.failer', new DatabaseFailedJobProvider(app('db'), config('database.default'), 'legacy_failed_jobs'));
 
     $uuid = (string) Str::uuid();
     app('queue.failer')->log('database', 'default', nativePayload($uuid), new LogicException('legacy'));

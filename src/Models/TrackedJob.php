@@ -24,7 +24,7 @@ use Illuminate\Support\Carbon;
  * @property int $attempts
  * @property int|null $max_tries
  * @property string|null $payload
- * @property list<string>|null $tags
+ * @property array<array-key, string>|null $tags
  * @property string|null $exception_class
  * @property string|null $exception_message
  * @property string|null $exception_trace
@@ -104,7 +104,7 @@ class TrackedJob extends Model
     /**
      * Milliseconds between the job becoming available and a worker picking it up.
      *
-     * @return Attribute<int|null, never>
+     * @return Attribute<int<0, max>|null, never>
      */
     protected function waitMs(): Attribute
     {

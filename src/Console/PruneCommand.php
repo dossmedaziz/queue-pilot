@@ -16,10 +16,10 @@ class PruneCommand extends Command
 
     public function handle(PruneJobs $prune): int
     {
+        // A string from the command line; an int when called from code.
         $hours = $this->option('hours');
-        $hours = is_int($hours) ? (string) $hours : $hours;
 
-        if ($hours !== null && (! is_string($hours) || ! ctype_digit($hours))) {
+        if ($hours !== null && ! ctype_digit((string) $hours)) {
             $this->components->error('The --hours option must be a whole number of hours (0 or more).');
 
             return self::INVALID;

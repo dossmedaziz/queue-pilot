@@ -158,7 +158,7 @@ class Assets
      * CSS files of a chunk and of the chunks it imports.
      *
      * @param  array<string, mixed>  $manifest
-     * @param  array<string, true>  $seen
+     * @param  array<array-key, true>  $seen
      * @return list<string>
      */
     protected function cssFor(array $manifest, string $key, array &$seen = []): array
@@ -181,7 +181,7 @@ class Assets
      * Files of the chunks statically imported by a chunk (for modulepreload).
      *
      * @param  array<string, mixed>  $manifest
-     * @param  array<string, true>  $seen
+     * @param  array<array-key, true>  $seen
      * @return list<string>
      */
     protected function importsFor(array $manifest, string $key, array &$seen = []): array

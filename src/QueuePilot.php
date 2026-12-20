@@ -46,11 +46,11 @@ class QueuePilot
      *
      * @param  Closure(Request): bool  $callback
      */
-    public static function auth(Closure $callback): static
+    public static function auth(Closure $callback): self
     {
         static::$authUsing = $callback;
 
-        return new static;
+        return new self;
     }
 
     /**
@@ -58,11 +58,11 @@ class QueuePilot
      *
      * @param  Closure(Request): bool  $callback
      */
-    public static function authManage(Closure $callback): static
+    public static function authManage(Closure $callback): self
     {
         static::$manageUsing = $callback;
 
-        return new static;
+        return new self;
     }
 
     /**

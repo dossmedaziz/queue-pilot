@@ -36,12 +36,10 @@ class NativeFailedJobs
     public function failer(): ?FailedJobProviderInterface
     {
         try {
-            $failer = $this->app->make('queue.failer');
+            return $this->app->make('queue.failer');
         } catch (Throwable) {
             return null;
         }
-
-        return $failer instanceof FailedJobProviderInterface ? $failer : null;
     }
 
     /**
@@ -102,15 +100,18 @@ class NativeFailedJobs
         }
 
         try {
-            $record = $failer->find($uuid);
+            // The legacy "database" provider keys records by an auto-increment
+            // id (looking a UUID up there is an error on PostgreSQL): scan it.
+            if (! $failer instanceof DatabaseFailedJobProvider) {
+                $record = $failer->find($uuid);
 
-            if (is_object($record) && $this->uuidOf($record) === $uuid) {
-                return $record;
+                if (is_object($record) && $this->uuidOf($record) === $uuid) {
+                    return $record;
+                }
             }
 
-            // Legacy providers key records by an auto-increment id.
             foreach ($failer->all() as $candidate) {
-                if (is_object($candidate) && $this->uuidOf($candidate) === $uuid) {
+                if ($this->uuidOf($candidate) === $uuid) {
                     return $candidate;
                 }
             }
@@ -143,7 +144,7 @@ class NativeFailedJobs
             }
 
             return array_values(array_filter(array_map(
-                fn ($record) => is_object($record) ? $this->uuidOf($record) : null,
+                fn (object $record) => $this->uuidOf($record),
                 (array) $failer->all(),
             )));
         } catch (Throwable $e) {
@@ -177,7 +178,7 @@ class NativeFailedJobs
                 $ids = [];
 
                 foreach ($failer->all() as $record) {
-                    if (is_object($record) && ($uuid = $this->uuidOf($record)) !== null) {
+                    if (($uuid = $this->uuidOf($record)) !== null) {
                         $ids[$uuid] = $record->id;
                     }
                 }

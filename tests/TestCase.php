@@ -31,9 +31,13 @@ abstract class TestCase extends Orchestra
 
     protected function defineEnvironment($app): void
     {
-        $app['config']->set('database.default', 'testing');
+        // SQLite in memory by default; CI also runs the suite on MySQL,
+        // MariaDB and PostgreSQL (DB_CONNECTION + Testbench's DB_* settings).
+        $connection = (string) env('DB_CONNECTION', 'testing');
+
+        $app['config']->set('database.default', $connection);
         $app['config']->set('queue.default', 'sync');
-        $app['config']->set('queue.failed.database', 'testing');
+        $app['config']->set('queue.failed.database', $connection);
         $app['config']->set('queue.failed.driver', 'database-uuids');
 
         // assertInertia()->component() also checks the React page file exists

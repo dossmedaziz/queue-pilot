@@ -83,6 +83,20 @@ and the project adheres to [Semantic Versioning](https://semver.org/).
   same rules and audit log as the dashboard.
 - A QueuePilot section in `php artisan about` (assets status, path, DB
   connection).
+- GitHub Actions: tests on PHP 8.2–8.4 × Laravel 11–13 × inertia-laravel 2/3
+  (with Redis), on MySQL 8.4, MariaDB 11 and PostgreSQL 17, Larastan (level 6)
+  and Pint, and a frontend job (typecheck, lint, format, Vitest, build, and a
+  check that `dist/` matches the sources).
+- Full README: installation, upgrading, authorization, driver capabilities,
+  pruning, commands, configuration reference, FAQ and contributing guide.
+
+### Fixed
+- PostgreSQL: searching the jobs list for text that isn't a UUID, and opening
+  an unknown job, no longer fail on the `uuid` column (unknown jobs are a 404).
+- PostgreSQL: a failed tracking write, retry push, bulk batch or queue
+  inspection no longer aborts a transaction the job or the caller has open
+  (they run in a savepoint).
+- The legacy `database` failed-job provider is no longer queried by UUID.
 
 ### Changed
 - Requires `laravel/framework` instead of individual `illuminate/*`

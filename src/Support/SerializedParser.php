@@ -54,7 +54,7 @@ final class SerializedParser
         $type = $this->input[$this->pos] ?? '';
 
         return match ($type) {
-            'N' => $this->expect('N;') ?? null,
+            'N' => $this->expect('N;'), // returns null
             'b' => (bool) $this->scalar('b'),
             'i' => (int) $this->scalar('i'),
             'd' => (float) $this->scalar('d'),

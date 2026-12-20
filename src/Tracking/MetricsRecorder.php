@@ -4,7 +4,7 @@ namespace Dossmedaziz\QueuePilot\Tracking;
 
 use Dossmedaziz\QueuePilot\QueuePilot;
 use Illuminate\Contracts\Config\Repository as Config;
-use Illuminate\Database\ConnectionResolverInterface;
+use Illuminate\Database\DatabaseManager;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Str;
 
@@ -15,7 +15,7 @@ class MetricsRecorder
 {
     public function __construct(
         protected Config $config,
-        protected ConnectionResolverInterface $db,
+        protected DatabaseManager $db,
     ) {}
 
     public function enabled(): bool

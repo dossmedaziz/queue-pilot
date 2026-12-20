@@ -7,6 +7,7 @@ use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Collection;
 use Illuminate\Support\LazyCollection;
+use Illuminate\Support\Str;
 
 /**
  * All read/query logic over tracked jobs, shared by the dashboard and the CLI.
@@ -43,8 +44,9 @@ class JobRepository
         if ($filters->search !== null) {
             $term = $this->contains($filters->search);
 
+            // uuid is a UUID column on PostgreSQL: compare only real UUIDs.
             $query->where(fn (Builder $q) => $q
-                ->where('uuid', $filters->search)
+                ->when(Str::isUuid($filters->search), fn (Builder $q) => $q->where('uuid', $filters->search))
                 ->orWhereLike('job_class', $term)
                 ->orWhereLike('display_name', $term)
                 ->orWhereLike('exception_message', $term)
@@ -123,7 +125,7 @@ class JobRepository
 
     public function find(string $uuid): ?TrackedJob
     {
-        return TrackedJob::query()->where('uuid', $uuid)->first();
+        return Str::isUuid($uuid) ? TrackedJob::query()->where('uuid', $uuid)->first() : null;
     }
 
     /**
@@ -230,7 +232,7 @@ class JobRepository
      */
     protected function contains(string $term): string
     {
-        $driver = TrackedJob::query()->getConnection()->getDriverName();
+        $driver = (new TrackedJob)->getConnection()->getDriverName();
 
         if (in_array($driver, ['mysql', 'mariadb', 'pgsql'], true)) {
             $term = str_replace('\\', '\\\\', $term);

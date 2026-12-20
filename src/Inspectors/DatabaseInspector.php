@@ -2,6 +2,7 @@
 
 namespace Dossmedaziz\QueuePilot\Inspectors;
 
+use Dossmedaziz\QueuePilot\Support\Savepoint;
 use Illuminate\Database\ConnectionInterface;
 use Illuminate\Database\Query\Builder;
 use Illuminate\Support\Carbon;
@@ -27,7 +28,7 @@ class DatabaseInspector implements QueueInspector
         try {
             $now = Carbon::now()->getTimestamp();
 
-            $row = $this->table()
+            $row = Savepoint::run($this->db, fn () => $this->table()
                 ->where('queue', $queue)
                 ->selectRaw(
                     'sum(case when reserved_at is null and available_at <= ? then 1 else 0 end) as pending, '.
@@ -35,7 +36,7 @@ class DatabaseInspector implements QueueInspector
                     'sum(case when reserved_at is not null then 1 else 0 end) as reserved',
                     [$now, $now],
                 )
-                ->first();
+                ->first());
 
             return new QueueSize(
                 pending: (int) ($row->pending ?? 0),
@@ -50,12 +51,12 @@ class DatabaseInspector implements QueueInspector
     public function pendingJobs(string $queue, int $limit = 25): array
     {
         try {
-            return $this->table()
+            return Savepoint::run($this->db, fn () => $this->table()
                 ->where('queue', $queue)
                 ->orderBy('available_at')
                 ->orderBy('id')
                 ->limit($limit)
-                ->get(['payload', 'attempts', 'reserved_at', 'available_at', 'created_at'])
+                ->get(['payload', 'attempts', 'reserved_at', 'available_at', 'created_at']))
                 ->map(fn ($row) => PendingJob::fromPayload(
                     (string) $row->payload,
                     availableAt: Carbon::createFromTimestamp((int) $row->available_at, date_default_timezone_get()),
@@ -74,12 +75,18 @@ class DatabaseInspector implements QueueInspector
     public function queues(): array
     {
         try {
-            return array_values($this->table()->distinct()->orderBy('queue')->pluck('queue')->map(fn ($q) => (string) $q)->all());
+            $queues = Savepoint::run($this->db, fn () => $this->table()->distinct()->orderBy('queue')->pluck('queue'));
+
+            return array_values($queues->map(fn ($q) => (string) $q)->all());
         } catch (Throwable) {
             return [];
         }
     }
 
+    /**
+     * A query on the jobs table. Errors are reported, not thrown, so each
+     * public method runs its query in a savepoint: see Savepoint.
+     */
     protected function table(): Builder
     {
         return $this->db->table($this->table);
