@@ -1,5 +1,5 @@
 {
-    "name": "dossmedaziz/queue-pilot",
+    "name": "doss/queue-pilot",
     "description": "A queue monitoring and management dashboard for Laravel, built with React and Inertia. Driver-agnostic job tracking, retries, and live queue inspection.",
     "keywords": [
         "laravel",
