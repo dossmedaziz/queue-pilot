@@ -2,6 +2,10 @@
 
 namespace Dossmedaziz\QueuePilot;
 
+use Dossmedaziz\QueuePilot\Console\InstallCommand;
+use Dossmedaziz\QueuePilot\Console\PruneCommand;
+use Dossmedaziz\QueuePilot\Console\PublishCommand;
+use Dossmedaziz\QueuePilot\Console\RetryCommand;
 use Dossmedaziz\QueuePilot\Failed\NativeFailedJobs;
 use Dossmedaziz\QueuePilot\Inspectors\InspectorManager;
 use Dossmedaziz\QueuePilot\Listeners\RecordJobExceptionOccurred;
@@ -17,6 +21,7 @@ use Dossmedaziz\QueuePilot\Support\PayloadMasker;
 use Dossmedaziz\QueuePilot\Tracking\JobRecorder;
 use Dossmedaziz\QueuePilot\Tracking\MetricsRecorder;
 use Illuminate\Contracts\Events\Dispatcher;
+use Illuminate\Foundation\Console\AboutCommand;
 use Illuminate\Queue\Events\JobExceptionOccurred;
 use Illuminate\Queue\Events\JobFailed;
 use Illuminate\Queue\Events\JobProcessed;
@@ -50,6 +55,7 @@ class QueuePilotServiceProvider extends ServiceProvider
 
         if ($this->app->runningInConsole()) {
             $this->registerPublishing();
+            $this->registerCommands();
         }
     }
 
@@ -102,5 +108,27 @@ class QueuePilotServiceProvider extends ServiceProvider
         $this->publishes([
             __DIR__.'/../dist' => public_path('vendor/queue-pilot'),
         ], ['queue-pilot', 'queue-pilot-assets', 'laravel-assets']);
+    }
+
+    protected function registerCommands(): void
+    {
+        $this->commands([
+            InstallCommand::class,
+            PublishCommand::class,
+            PruneCommand::class,
+            RetryCommand::class,
+        ]);
+
+        AboutCommand::add('QueuePilot', fn () => [
+            'Enabled' => config('queue-pilot.enabled', true) ? '<fg=green;options=bold>ENABLED</>' : 'OFF',
+            'Path' => '/'.ltrim((string) config('queue-pilot.path', 'queue-pilot'), '/'),
+            'Assets' => match ($this->app->make(Assets::class)->status()) {
+                'current' => '<fg=green;options=bold>UP TO DATE</>',
+                'outdated' => '<fg=yellow;options=bold>OUTDATED</> (run queue-pilot:publish)',
+                'missing' => '<fg=red;options=bold>NOT PUBLISHED</> (run queue-pilot:publish)',
+                default => 'Vite dev server',
+            },
+            'Database connection' => QueuePilot::connection() ?? config('database.default'),
+        ]);
     }
 }

@@ -7,18 +7,6 @@ use Illuminate\Queue\Failed\DatabaseFailedJobProvider;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Str;
 
-function nativePayload(string $uuid, string $class = 'App\Jobs\SendWelcomeEmail'): string
-{
-    return json_encode([
-        'uuid' => $uuid,
-        'displayName' => $class,
-        'job' => 'Illuminate\Queue\CallQueuedHandler@call',
-        'maxTries' => null,
-        'attempts' => 1,
-        'data' => ['commandName' => $class, 'command' => 'O:8:"stdClass":0:{}'],
-    ]);
-}
-
 it('imports untracked native failures once', function () {
     $uuid = (string) Str::uuid();
     app('queue.failer')->log('redis', 'emails', nativePayload($uuid), new RuntimeException('SMTP down'));

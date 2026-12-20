@@ -113,8 +113,9 @@ return [
     |--------------------------------------------------------------------------
     |
     | How long (in hours) tracked jobs are kept, per status, before
-    | `queue-pilot:prune` removes them. "default" applies to any status not
-    | listed. Null keeps records forever.
+    | `queue-pilot:prune` removes them, counted from when the job finished
+    | (or was recorded, if it never finished). "default" applies to any
+    | status not listed. Null keeps records forever.
     |
     */
 
@@ -131,12 +132,14 @@ return [
     |
     | Aggregate per-minute throughput/runtime metrics into the
     | queue_pilot_metrics table. They power the dashboard charts for long
-    | ranges without scanning the jobs table.
+    | ranges without scanning the jobs table. `queue-pilot:prune` removes
+    | buckets older than "retention" hours (the 7-day chart needs 168).
     |
     */
 
     'metrics' => [
         'enabled' => env('QUEUE_PILOT_METRICS', true),
+        'retention' => 24 * 7,
     ],
 
     /*

@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to `dossmedaziz/queue-pilot` are documented in this file.
+All notable changes to `doss/queue-pilot` are documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and the project adheres to [Semantic Versioning](https://semver.org/).
 
@@ -70,6 +70,19 @@ and the project adheres to [Semantic Versioning](https://semver.org/).
   and a bulk bar on the job lists, "Retry all"/"Delete all" on the failed
   page, pause/resume/clear on the queues page, "Retried" marker on failed jobs
   that already have a newer copy. Actions are hidden from view-only users.
+- `queue-pilot:install`: publishes the config, the migrations (only those the
+  app does not have yet, so it can run again) and the assets, then prints the
+  next steps.
+- `queue-pilot:publish [--force]`: republishes the assets when they are
+  outdated, removing the files of the previous build.
+- `queue-pilot:prune [--hours=]`: deletes tracked jobs past their per-status
+  retention, in chunks, keeping failures that are still in `failed_jobs`, and
+  metric buckets past the new `queue-pilot.metrics.retention`.
+- `queue-pilot:retry {uuid*|all} [--queue=]`: retries failed jobs from the
+  command line (including failures recorded before installation), with the
+  same rules and audit log as the dashboard.
+- A QueuePilot section in `php artisan about` (assets status, path, DB
+  connection).
 
 ### Changed
 - Requires `laravel/framework` instead of individual `illuminate/*`

@@ -68,6 +68,25 @@ class Assets
     }
 
     /**
+     * One word for the state of the published copy: "hot" (Vite dev server),
+     * "missing", "outdated" or "current".
+     */
+    public function status(): string
+    {
+        return match (true) {
+            $this->hotUrl() !== null => 'hot',
+            ! $this->isPublished() => 'missing',
+            $this->isCurrent() => 'current',
+            default => 'outdated',
+        };
+    }
+
+    public function publishedPath(): string
+    {
+        return $this->publicPath;
+    }
+
+    /**
      * Asset version for Inertia: changes whenever the served assets change.
      */
     public function version(): string

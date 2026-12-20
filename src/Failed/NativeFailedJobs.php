@@ -122,6 +122,38 @@ class NativeFailedJobs
     }
 
     /**
+     * UUIDs of every job in the native store, or null when it can't be read.
+     *
+     * @return list<string>|null
+     */
+    public function uuids(): ?array
+    {
+        $failer = $this->failer();
+
+        if ($failer === null) {
+            return [];
+        }
+
+        try {
+            $ids = array_map('strval', (array) $failer->ids());
+
+            // The legacy "database" provider lists auto-increment ids.
+            if ($ids === [] || Str::isUuid($ids[0])) {
+                return $ids;
+            }
+
+            return array_values(array_filter(array_map(
+                fn ($record) => is_object($record) ? $this->uuidOf($record) : null,
+                (array) $failer->all(),
+            )));
+        } catch (Throwable $e) {
+            $this->logger->warning('[QueuePilot] Could not list native failed jobs: '.$e->getMessage(), ['exception' => $e]);
+
+            return null;
+        }
+    }
+
+    /**
      * Delete the native failed-job records of the given job UUIDs.
      * Returns how many were deleted.
      *

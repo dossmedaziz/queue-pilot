@@ -6,6 +6,67 @@ with React + Inertia and shipped as pre-compiled assets: your application does
 
 > 🚧 Work in progress. Full documentation lands with the first release.
 
+## Installation
+
+```bash
+composer require doss/queue-pilot
+php artisan queue-pilot:install
+php artisan migrate
+```
+
+`queue-pilot:install` publishes the config file (`config/queue-pilot.php`), the
+migrations and the frontend assets (to `public/vendor/queue-pilot`). Running it
+again is safe: an existing config file is kept and migrations that were already
+published are not copied again. The dashboard is then at `/queue-pilot`.
+
+Jobs are tracked from the moment the package is installed. Failures that are
+already in Laravel's `failed_jobs` table are imported, so they show up too.
+
+## Upgrading
+
+After updating the package, republish its assets (the dashboard shows a notice
+when they are outdated):
+
+```bash
+php artisan queue-pilot:publish
+```
+
+Laravel's default `composer.json` already runs
+`php artisan vendor:publish --tag=laravel-assets --force` after
+`composer update`, which includes QueuePilot's assets.
+
+## Pruning
+
+QueuePilot keeps a row per job. Schedule the prune command to delete old ones:
+
+```php
+// routes/console.php
+use Illuminate\Support\Facades\Schedule;
+
+Schedule::command('queue-pilot:prune')->hourly();
+```
+
+How long jobs are kept is set per status in `queue-pilot.retention` (hours,
+counted from when the job finished): completed jobs 24 hours, everything else 7
+days by default. `--hours=N` applies one age to every status. Failed jobs still
+in Laravel's `failed_jobs` table are kept, because the dashboard would import
+them again; prune those with `php artisan queue:prune-failed`. Metrics are kept
+for `queue-pilot.metrics.retention` hours.
+
+## Artisan commands
+
+| Command | What it does |
+|---|---|
+| `queue-pilot:install` | Publish the config, migrations and assets, and print the next steps |
+| `queue-pilot:publish [--force]` | Republish the assets when they are outdated (`--force`: always) |
+| `queue-pilot:prune [--hours=]` | Delete tracked jobs and metrics past their retention |
+| `queue-pilot:retry {uuid* \| all} [--queue=]` | Retry failed jobs, like the dashboard's Retry button |
+
+`queue-pilot:retry all` retries every failed job that has not been retried yet.
+Unlike `queue:retry`, `--queue` is the queue to push the jobs onto (as with
+"Retry on another queue" in the dashboard), not a filter. `php artisan about`
+shows QueuePilot's status, including whether the assets are up to date.
+
 ## Authorization
 
 Viewing the dashboard is allowed in the `local` environment only, unless you
@@ -49,7 +110,7 @@ npm run format
 ```
 
 After a production build, publish it to the workbench with
-`vendor/bin/testbench vendor:publish --tag=queue-pilot-assets --force`.
+`vendor/bin/testbench queue-pilot:publish`.
 
 When you add or rename a route, regenerate the typed route list (a test fails
 until you do):
