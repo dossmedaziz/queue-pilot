@@ -1,0 +1,82 @@
+{
+    "name": "acme/queue-pilot",
+    "description": "A queue monitoring and management dashboard for Laravel, built with React and Inertia. Driver-agnostic job tracking, retries, and live queue inspection.",
+    "keywords": [
+        "laravel",
+        "queue",
+        "jobs",
+        "dashboard",
+        "monitoring",
+        "inertia",
+        "react"
+    ],
+    "type": "library",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Acme"
+        }
+    ],
+    "require": {
+        "php": "^8.2",
+        "laravel/framework": "^11.35 || ^12.0 || ^13.0",
+        "inertiajs/inertia-laravel": "^2.0 || ^3.0"
+    },
+    "require-dev": {
+        "larastan/larastan": "^3.0",
+        "laravel/pint": "^1.18",
+        "orchestra/testbench": "^9.0 || ^10.0 || ^11.0",
+        "pestphp/pest": "^3.8 || ^4.0 || ^5.0",
+        "pestphp/pest-plugin-laravel": "^3.2 || ^4.0 || ^5.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Acme\\QueuePilot\\": "src/",
+            "Acme\\QueuePilot\\Database\\Factories\\": "database/factories/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Acme\\QueuePilot\\Tests\\": "tests/",
+            "Workbench\\App\\": "workbench/app/",
+            "Workbench\\Database\\Factories\\": "workbench/database/factories/",
+            "Workbench\\Database\\Seeders\\": "workbench/database/seeders/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Acme\\QueuePilot\\QueuePilotServiceProvider"
+            ]
+        }
+    },
+    "scripts": {
+        "post-autoload-dump": [
+            "@clear",
+            "@prepare"
+        ],
+        "clear": "@php vendor/bin/testbench package:purge-skeleton --ansi",
+        "prepare": "@php vendor/bin/testbench package:discover --ansi",
+        "build": "@php vendor/bin/testbench workbench:build --ansi",
+        "serve": [
+            "Composer\\Config::disableProcessTimeout",
+            "@build",
+            "@php vendor/bin/testbench serve --ansi"
+        ],
+        "worker": [
+            "Composer\\Config::disableProcessTimeout",
+            "@php vendor/bin/testbench queue:work --queue=high,default --ansi"
+        ],
+        "test": "@php vendor/bin/pest",
+        "analyse": "@php vendor/bin/phpstan analyse --memory-limit=1G",
+        "format": "@php vendor/bin/pint"
+    },
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": {
+            "pestphp/pest-plugin": true
+        }
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}

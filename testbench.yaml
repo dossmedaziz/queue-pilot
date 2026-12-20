@@ -1,0 +1,43 @@
+laravel: '@testbench'
+
+env:
+  - APP_ENV=local
+  - APP_DEBUG=true
+  # Throwaway key for the local workbench only.
+  - APP_KEY=base64:fjWdN4U78aA5bMbe0wFMp6Q9rzN/uNTyFaMxAPfqfSc=
+  - DB_CONNECTION=sqlite
+  - QUEUE_CONNECTION=database
+  - CACHE_STORE=database
+  - SESSION_DRIVER=file
+
+providers:
+  - Workbench\App\Providers\WorkbenchServiceProvider
+
+migrations:
+  - database/migrations
+  - workbench/database/migrations
+
+seeders:
+  - Workbench\Database\Seeders\DatabaseSeeder
+
+workbench:
+  start: '/queue-pilot'
+  install: true
+  health: false
+  discovers:
+    web: true
+    api: false
+    commands: true
+    components: false
+    views: false
+  build:
+    - asset-publish
+    - create-sqlite-db
+    - db-wipe
+    - migrate-fresh
+  assets:
+    - queue-pilot-assets
+  sync:
+    - from: storage
+      to: workbench/storage
+      reverse: true

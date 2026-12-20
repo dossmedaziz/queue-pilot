@@ -1,0 +1,136 @@
+/*
+ * QueuePilot styles. Only loaded by QueuePilot's own root view, and the
+ * class scan is limited to the package's sources, so nothing here can reach
+ * the host application's pages.
+ */
+@import 'tailwindcss' source(none);
+@source '../js';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --radius: 0.625rem;
+  --background: oklch(0.985 0.002 260);
+  --foreground: oklch(0.21 0.02 265);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.21 0.02 265);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.21 0.02 265);
+  --primary: oklch(0.51 0.2 277);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.965 0.005 265);
+  --secondary-foreground: oklch(0.25 0.02 265);
+  --muted: oklch(0.965 0.005 265);
+  --muted-foreground: oklch(0.52 0.02 265);
+  --accent: oklch(0.955 0.012 277);
+  --accent-foreground: oklch(0.25 0.02 265);
+  --destructive: oklch(0.58 0.22 27);
+  --destructive-foreground: oklch(0.985 0 0);
+  --border: oklch(0.915 0.006 265);
+  --input: oklch(0.89 0.008 265);
+  --ring: oklch(0.6 0.18 277);
+  --sidebar: oklch(0.975 0.004 265);
+
+  --status-queued: oklch(0.6 0.03 265);
+  --status-delayed: oklch(0.68 0.15 75);
+  --status-processing: oklch(0.6 0.17 250);
+  --status-completed: oklch(0.6 0.15 155);
+  --status-failed: oklch(0.58 0.22 27);
+  --status-released: oklch(0.62 0.18 300);
+
+  /* Validated with the dataviz palette checks (CVD, contrast) on the card surface. */
+  --chart-processed: oklch(0.58 0.17 255);
+  --chart-failed: oklch(0.6 0.21 27);
+}
+
+.dark {
+  --background: oklch(0.16 0.012 265);
+  --foreground: oklch(0.95 0.005 265);
+  --card: oklch(0.2 0.014 265);
+  --card-foreground: oklch(0.95 0.005 265);
+  --popover: oklch(0.21 0.014 265);
+  --popover-foreground: oklch(0.95 0.005 265);
+  --primary: oklch(0.68 0.16 277);
+  --primary-foreground: oklch(0.16 0.012 265);
+  --secondary: oklch(0.26 0.016 265);
+  --secondary-foreground: oklch(0.95 0.005 265);
+  --muted: oklch(0.25 0.014 265);
+  --muted-foreground: oklch(0.7 0.015 265);
+  --accent: oklch(0.28 0.03 277);
+  --accent-foreground: oklch(0.95 0.005 265);
+  --destructive: oklch(0.65 0.2 25);
+  --destructive-foreground: oklch(0.985 0 0);
+  --border: oklch(0.3 0.015 265);
+  --input: oklch(0.34 0.016 265);
+  --ring: oklch(0.68 0.16 277);
+  --sidebar: oklch(0.18 0.013 265);
+
+  --status-queued: oklch(0.72 0.03 265);
+  --status-delayed: oklch(0.8 0.14 80);
+  --status-processing: oklch(0.72 0.14 250);
+  --status-completed: oklch(0.75 0.15 155);
+  --status-failed: oklch(0.7 0.19 25);
+  --status-released: oklch(0.74 0.15 300);
+
+  --chart-processed: oklch(0.68 0.14 255);
+  --chart-failed: oklch(0.68 0.19 25);
+}
+
+@theme inline {
+  --font-sans:
+    ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-sidebar: var(--sidebar);
+
+  --color-status-queued: var(--status-queued);
+  --color-status-delayed: var(--status-delayed);
+  --color-status-processing: var(--status-processing);
+  --color-status-completed: var(--status-completed);
+  --color-status-failed: var(--status-failed);
+  --color-status-released: var(--status-released);
+  --color-chart-processed: var(--chart-processed);
+  --color-chart-failed: var(--chart-failed);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    color-scheme: light;
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+}
