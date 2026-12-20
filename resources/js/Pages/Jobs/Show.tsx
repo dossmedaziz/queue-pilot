@@ -180,7 +180,11 @@ export default function JobShow({ job, retryChain, commands, actions, queues }: 
   useLive(['job', 'retryChain', 'actions', 'native_failed_record', 'commands'], !final)
 
   const hasException = Boolean(job.exception_message || job.exception_trace)
-  const [tab, setTab] = useState(job.status === 'failed' && hasException ? 'exception' : 'payload')
+  const defaultTab = job.status === 'failed' && hasException ? 'exception' : 'payload'
+  // Actions redirect to another job with state preserved: start that job on its own default tab.
+  const [selected, setSelected] = useState({ uuid: job.uuid, tab: defaultTab })
+  const tab = selected.uuid === job.uuid ? selected.tab : defaultTab
+  const setTab = (value: string) => setSelected({ uuid: job.uuid, tab: value })
 
   return (
     <>

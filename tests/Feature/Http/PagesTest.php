@@ -107,7 +107,7 @@ describe('jobs index', function () {
                 ->hasAll([
                     'uuid', 'display_name', 'job_class', 'connection', 'queue', 'status', 'attempts',
                     'max_tries', 'exception_class', 'exception_message', 'available_at', 'started_at',
-                    'finished_at', 'failed_at', 'wait_ms', 'worker_host', 'retried_from_uuid',
+                    'finished_at', 'failed_at', 'wait_ms', 'worker_host', 'retried_from_uuid', 'retried',
                 ])
             ))
         );

@@ -24,6 +24,7 @@ const base: JobDetail = {
   wait_ms: null,
   worker_host: null,
   retried_from_uuid: null,
+  retried: false,
   exception_trace: null,
   memory_peak: null,
   worker_pid: null,

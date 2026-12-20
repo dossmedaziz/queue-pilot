@@ -232,3 +232,19 @@ describe('audit log', function () {
         expect(TrackedJob::count())->toBe(0);
     });
 });
+
+it('marks failed jobs that already have a newer copy', function () {
+    $job = failedJob(new FlakyJob('M-1'));
+    $this->post(route('queue-pilot.jobs.retry', $job->uuid));
+
+    $this->get(route('queue-pilot.failed.index'))
+        ->assertInertia(fn ($page) => $page->loadDeferredProps(fn ($reload) => $reload
+            ->where('jobs.data.0.uuid', $job->uuid)
+            ->where('jobs.data.0.retried', true)));
+
+    $this->get(route('queue-pilot.jobs.show', $job->uuid))
+        ->assertInertia(fn ($page) => $page
+            ->where('job.retried', true)
+            ->where('actions.retry', false)
+            ->where('actions.retry_disabled_reason', 'This job has already been retried. Retry its latest copy instead.'));
+});

@@ -33,6 +33,8 @@ export interface Job {
   wait_ms: number | null
   worker_host: string | null
   retried_from_uuid: string | null
+  /** A newer copy of this job exists. */
+  retried: boolean
 }
 
 /** Acme\QueuePilot\Support\PayloadPresenter */

@@ -44,6 +44,10 @@ class JobResource extends JsonResource
             'wait_ms' => $job->wait_ms,
             'worker_host' => $job->worker_host,
             'retried_from_uuid' => $job->retried_from_uuid,
+            // Whether a newer copy of this job exists (list queries load it).
+            'retried' => array_key_exists('retried', $job->getAttributes())
+                ? (bool) $job->getAttribute('retried')
+                : $job->retries()->exists(),
         ];
     }
 }

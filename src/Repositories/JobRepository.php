@@ -98,6 +98,7 @@ class JobRepository
     {
         return $this->sorted($filters)
             ->select($this->listColumns())
+            ->withExists('retries as retried')
             ->paginate($filters->perPage)
             ->withQueryString();
     }

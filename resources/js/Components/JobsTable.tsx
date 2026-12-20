@@ -11,6 +11,7 @@ import { Pagination } from './Pagination'
 import { SortableHeader } from './SortableHeader'
 import { StatusBadge } from './StatusBadge'
 import { Timestamp } from './Timestamp'
+import { Badge } from './ui/badge'
 import { Checkbox } from './ui/checkbox'
 import { Skeleton } from './ui/skeleton'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from './ui/table'
@@ -112,6 +113,13 @@ export function JobsTable({
                     {job.retried_from_uuid && (
                       <Tooltip content="Retry of an earlier job">
                         <RotateCcwIcon className="size-3.5 shrink-0 text-muted-foreground" />
+                      </Tooltip>
+                    )}
+                    {job.retried && job.status === 'failed' && (
+                      <Tooltip content="A newer copy of this job was pushed back onto the queue">
+                        <Badge variant="outline" className="shrink-0 px-1.5 py-0 text-[11px] font-normal">
+                          Retried
+                        </Badge>
                       </Tooltip>
                     )}
                   </span>

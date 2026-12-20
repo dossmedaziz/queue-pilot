@@ -65,8 +65,8 @@ export function QueueActions({ queue, canPause }: { queue: QueueRow; canPause: b
         description={
           <>
             {queue.pending !== null && queue.pending > 0
-              ? `${formatNumber(queue.pending)} waiting ${queue.pending === 1 ? 'job is' : 'jobs are'} deleted from ${queue.connection} without running. `
-              : `Every waiting job on ${queue.connection} is deleted without running. `}
+              ? `${formatNumber(queue.pending)} waiting ${queue.pending === 1 ? 'job is' : 'jobs are'} deleted from the ${queue.connection} connection without running. `
+              : `Every waiting job on the ${queue.connection} connection is deleted without running. `}
             Jobs that are already running are not affected. This can&apos;t be undone.
           </>
         }

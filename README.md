@@ -6,6 +6,22 @@ with React + Inertia and shipped as pre-compiled assets: your application does
 
 > 🚧 Work in progress. Full documentation lands with the first release.
 
+## Authorization
+
+Viewing the dashboard is allowed in the `local` environment only, unless you
+define a `viewQueuePilot` gate or call `QueuePilot::auth()`. Actions (retry,
+re-run, delete, flush, clear, pause) additionally go through a
+`manageQueuePilot` gate; without one, anyone who can view can also manage.
+
+```php
+// AppServiceProvider::boot()
+Gate::define('viewQueuePilot', fn (User $user) => $user->isAdmin() || $user->isSupport());
+Gate::define('manageQueuePilot', fn (User $user) => $user->isAdmin());
+```
+
+Every action is written to the log channel named in `queue-pilot.audit.channel`
+(`QUEUE_PILOT_LOG_CHANNEL`, default: the app's default channel).
+
 ## Local development
 
 ```bash

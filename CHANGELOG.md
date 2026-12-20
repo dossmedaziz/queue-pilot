@@ -47,7 +47,32 @@ and the project adheres to [Semantic Versioning](https://semver.org/).
   - Queues: live sizes per driver and a peek at the next pending jobs.
   - Light/dark/system theme, flash toasts, "assets out of date" banner.
 - Typed route helper fed by the server's route map (no Ziggy).
+- Job actions, each an action class (`RetryJob`, `RerunJob`, `DeleteJob`,
+  `FlushFailedJobs`, `ClearQueue`, `PauseQueue`) behind a FormRequest that
+  checks `manageQueuePilot`:
+  - Retry a failed job, optionally onto another queue. The retry is pushed
+    as a new tracked copy linked to the original (`retried_from_uuid`), with
+    attempts reset and `retryUntil` refreshed; `JobRetryRequested` fires and
+    the native `failed_jobs` record is forgotten, like `queue:retry`. Jobs
+    in a batch keep their UUID so batch bookkeeping stays correct.
+  - Run a completed job again (not for batched jobs or truncated payloads).
+  - Delete finished jobs, flush failed jobs (optionally only those older
+    than N hours), clear a queue, and pause/resume a queue (Laravel 12+).
+  - Drivers that cannot queue a raw payload (`sync`, `null`, `deferred`,
+    `background`) are refused with a clear message.
+- Bulk retry/delete for selected jobs or every job matching the filters.
+  Selections above `bulk.batch_threshold` run in the background as a
+  `Bus::batch` of `bulk.chunk_size` chunks (plain queued chunks when the
+  `job_batches` table is missing).
+- Audit log of every action (who, what, which jobs) to the
+  `queue-pilot.audit.channel` log channel.
+- UI: action buttons with confirmation dialogs on the job page, row selection
+  and a bulk bar on the job lists, "Retry all"/"Delete all" on the failed
+  page, pause/resume/clear on the queues page, "Retried" marker on failed jobs
+  that already have a newer copy. Actions are hidden from view-only users.
 
 ### Changed
+- Requires `laravel/framework` instead of individual `illuminate/*`
+  components (form requests and queued jobs need the full framework).
 - Date filters without a UTC offset are read in the dashboard's display
   timezone (`queue-pilot.timezone`, else `app.timezone`).
