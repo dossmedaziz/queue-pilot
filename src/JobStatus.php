@@ -1,6 +1,6 @@
 <?php
 
-namespace Acme\QueuePilot;
+namespace Dossmedaziz\QueuePilot;
 
 enum JobStatus: string
 {

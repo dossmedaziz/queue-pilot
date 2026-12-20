@@ -1,8 +1,8 @@
 <?php
 
-namespace Acme\QueuePilot\Actions;
+namespace Dossmedaziz\QueuePilot\Actions;
 
-use Acme\QueuePilot\Support\AuditLog;
+use Dossmedaziz\QueuePilot\Support\AuditLog;
 use Illuminate\Queue\QueueManager;
 
 /**

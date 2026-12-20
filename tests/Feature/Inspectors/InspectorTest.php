@@ -1,13 +1,13 @@
 <?php
 
-use Acme\QueuePilot\Inspectors\DatabaseInspector;
-use Acme\QueuePilot\Inspectors\GenericInspector;
-use Acme\QueuePilot\Inspectors\InspectorManager;
-use Acme\QueuePilot\Inspectors\NullInspector;
-use Acme\QueuePilot\Inspectors\QueueInspector;
-use Acme\QueuePilot\Inspectors\RedisInspector;
-use Acme\QueuePilot\Tests\Fixtures\SuccessfulJob;
 use Aws\Sqs\SqsClient;
+use Dossmedaziz\QueuePilot\Inspectors\DatabaseInspector;
+use Dossmedaziz\QueuePilot\Inspectors\GenericInspector;
+use Dossmedaziz\QueuePilot\Inspectors\InspectorManager;
+use Dossmedaziz\QueuePilot\Inspectors\NullInspector;
+use Dossmedaziz\QueuePilot\Inspectors\QueueInspector;
+use Dossmedaziz\QueuePilot\Inspectors\RedisInspector;
+use Dossmedaziz\QueuePilot\Tests\Fixtures\SuccessfulJob;
 use Illuminate\Queue\NullQueue;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Queue;

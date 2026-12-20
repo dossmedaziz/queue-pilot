@@ -1,6 +1,6 @@
 <?php
 
-namespace Acme\QueuePilot\Http\Requests;
+namespace Dossmedaziz\QueuePilot\Http\Requests;
 
 use Illuminate\Validation\Rule;
 

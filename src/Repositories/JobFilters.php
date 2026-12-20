@@ -1,9 +1,9 @@
 <?php
 
-namespace Acme\QueuePilot\Repositories;
+namespace Dossmedaziz\QueuePilot\Repositories;
 
-use Acme\QueuePilot\JobStatus;
-use Acme\QueuePilot\QueuePilot;
+use Dossmedaziz\QueuePilot\JobStatus;
+use Dossmedaziz\QueuePilot\QueuePilot;
 use Illuminate\Support\Carbon;
 use Throwable;
 

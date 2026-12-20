@@ -1,13 +1,13 @@
 <?php
 
-namespace Acme\QueuePilot\Tracking;
+namespace Dossmedaziz\QueuePilot\Tracking;
 
-use Acme\QueuePilot\JobStatus;
-use Acme\QueuePilot\Models\TrackedJob;
-use Acme\QueuePilot\Support\Truncator;
 use Closure;
 use DateInterval;
 use DateTimeInterface;
+use Dossmedaziz\QueuePilot\JobStatus;
+use Dossmedaziz\QueuePilot\Models\TrackedJob;
+use Dossmedaziz\QueuePilot\Support\Truncator;
 use Illuminate\Contracts\Config\Repository as Config;
 use Illuminate\Contracts\Queue\Job;
 use Illuminate\Database\UniqueConstraintViolationException;
@@ -320,7 +320,7 @@ class JobRecorder
     protected function ignored(JobPayload $payload, string $queue): bool
     {
         // QueuePilot's own background work (bulk actions) is not tracked.
-        if (str_starts_with($payload->jobClass(), 'Acme\\QueuePilot\\Jobs\\')) {
+        if (str_starts_with($payload->jobClass(), 'Dossmedaziz\\QueuePilot\\Jobs\\')) {
             return true;
         }
 

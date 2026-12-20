@@ -1,10 +1,10 @@
 <?php
 
-namespace Acme\QueuePilot\Http\Middleware;
+namespace Dossmedaziz\QueuePilot\Http\Middleware;
 
-use Acme\QueuePilot\QueuePilot;
-use Acme\QueuePilot\Support\Assets;
 use Closure;
+use Dossmedaziz\QueuePilot\QueuePilot;
+use Dossmedaziz\QueuePilot\Support\Assets;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Inertia\Middleware;

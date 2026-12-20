@@ -1,6 +1,6 @@
 <?php
 
-namespace Acme\QueuePilot\Actions;
+namespace Dossmedaziz\QueuePilot\Actions;
 
 /**
  * What a bulk action did (or, when queued, what it will work through).

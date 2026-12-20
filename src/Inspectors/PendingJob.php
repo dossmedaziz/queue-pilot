@@ -1,8 +1,8 @@
 <?php
 
-namespace Acme\QueuePilot\Inspectors;
+namespace Dossmedaziz\QueuePilot\Inspectors;
 
-use Acme\QueuePilot\Tracking\JobPayload;
+use Dossmedaziz\QueuePilot\Tracking\JobPayload;
 use Illuminate\Support\Carbon;
 use JsonSerializable;
 

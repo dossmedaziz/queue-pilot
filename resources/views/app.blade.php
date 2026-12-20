@@ -1,6 +1,6 @@
 @php
-    /** @var \Acme\QueuePilot\Support\Assets $assets */
-    $assets = app(\Acme\QueuePilot\Support\Assets::class);
+    /** @var \Dossmedaziz\QueuePilot\Support\Assets $assets */
+    $assets = app(\Dossmedaziz\QueuePilot\Support\Assets::class);
 @endphp
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">

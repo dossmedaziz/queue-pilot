@@ -1,8 +1,8 @@
 <?php
 
-namespace Acme\QueuePilot\Tracking;
+namespace Dossmedaziz\QueuePilot\Tracking;
 
-use Acme\QueuePilot\QueuePilot;
+use Dossmedaziz\QueuePilot\QueuePilot;
 use Illuminate\Contracts\Config\Repository as Config;
 use Illuminate\Database\ConnectionResolverInterface;
 use Illuminate\Support\Carbon;

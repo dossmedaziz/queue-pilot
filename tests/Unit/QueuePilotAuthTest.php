@@ -1,6 +1,6 @@
 <?php
 
-use Acme\QueuePilot\QueuePilot;
+use Dossmedaziz\QueuePilot\QueuePilot;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 

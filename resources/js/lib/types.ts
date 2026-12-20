@@ -10,7 +10,7 @@ export type SortKey = 'queued_at' | 'runtime' | 'attempts' | 'status' | 'finishe
 export type SortDirection = 'asc' | 'desc'
 export type DateField = 'queued_at' | 'finished_at'
 
-/** Acme\QueuePilot\Http\Resources\JobResource */
+/** Dossmedaziz\QueuePilot\Http\Resources\JobResource */
 export interface Job {
   uuid: string
   display_name: string
@@ -37,14 +37,14 @@ export interface Job {
   retried: boolean
 }
 
-/** Acme\QueuePilot\Support\PayloadPresenter */
+/** Dossmedaziz\QueuePilot\Support\PayloadPresenter */
 export interface PayloadView {
   state: 'stored' | 'truncated' | 'disabled' | 'missing'
   data: unknown
   raw: string | null
 }
 
-/** Acme\QueuePilot\Http\Resources\JobDetailResource */
+/** Dossmedaziz\QueuePilot\Http\Resources\JobDetailResource */
 export interface JobDetail extends Job {
   exception_trace: string | null
   memory_peak: number | null
@@ -54,7 +54,7 @@ export interface JobDetail extends Job {
   payload: PayloadView
 }
 
-/** Acme\QueuePilot\Http\Resources\Paginated */
+/** Dossmedaziz\QueuePilot\Http\Resources\Paginated */
 export interface Paginated<T> {
   data: T[]
   meta: {
@@ -68,7 +68,7 @@ export interface Paginated<T> {
   links: { prev: string | null; next: string | null }
 }
 
-/** Acme\QueuePilot\Repositories\JobFilters::toArray() */
+/** Dossmedaziz\QueuePilot\Repositories\JobFilters::toArray() */
 export interface Filters {
   status: JobStatus[]
   queue: string[]
@@ -162,7 +162,7 @@ export interface QueueRow extends QueueStats {
   inspectable: boolean
 }
 
-/** Acme\QueuePilot\Inspectors\PendingJob */
+/** Dossmedaziz\QueuePilot\Inspectors\PendingJob */
 export interface PendingJob {
   uuid: string | null
   display_name: string

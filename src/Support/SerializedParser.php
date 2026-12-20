@@ -1,6 +1,6 @@
 <?php
 
-namespace Acme\QueuePilot\Support;
+namespace Dossmedaziz\QueuePilot\Support;
 
 /**
  * Turns a PHP serialize() string into plain arrays WITHOUT instantiating any

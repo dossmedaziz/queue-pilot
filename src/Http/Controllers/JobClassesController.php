@@ -1,8 +1,8 @@
 <?php
 
-namespace Acme\QueuePilot\Http\Controllers;
+namespace Dossmedaziz\QueuePilot\Http\Controllers;
 
-use Acme\QueuePilot\Repositories\JobRepository;
+use Dossmedaziz\QueuePilot\Repositories\JobRepository;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 

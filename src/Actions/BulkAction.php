@@ -1,8 +1,8 @@
 <?php
 
-namespace Acme\QueuePilot\Actions;
+namespace Dossmedaziz\QueuePilot\Actions;
 
-use Acme\QueuePilot\JobStatus;
+use Dossmedaziz\QueuePilot\JobStatus;
 
 enum BulkAction: string
 {

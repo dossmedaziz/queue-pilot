@@ -1,7 +1,7 @@
 <?php
 
-use Acme\QueuePilot\QueuePilot;
-use Acme\QueuePilot\Support\Assets;
+use Dossmedaziz\QueuePilot\QueuePilot;
+use Dossmedaziz\QueuePilot\Support\Assets;
 use Illuminate\Support\Facades\File;
 use Inertia\Testing\AssertableInertia as Page;
 

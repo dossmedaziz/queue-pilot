@@ -1,10 +1,10 @@
 <?php
 
-use Acme\QueuePilot\Http\Middleware\Authorize;
-use Acme\QueuePilot\Http\Middleware\HandleInertiaRequests;
-use Acme\QueuePilot\QueuePilot;
-use Acme\QueuePilot\Support\Assets;
-use Acme\QueuePilot\Tests\Fixtures\HostInertiaMiddleware;
+use Dossmedaziz\QueuePilot\Http\Middleware\Authorize;
+use Dossmedaziz\QueuePilot\Http\Middleware\HandleInertiaRequests;
+use Dossmedaziz\QueuePilot\QueuePilot;
+use Dossmedaziz\QueuePilot\Support\Assets;
+use Dossmedaziz\QueuePilot\Tests\Fixtures\HostInertiaMiddleware;
 use Illuminate\Contracts\Http\Kernel;
 use Illuminate\Routing\RouteCollection;
 use Inertia\Testing\AssertableInertia as Page;

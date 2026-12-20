@@ -1,16 +1,16 @@
 <?php
 
-use Acme\QueuePilot\Actions\ActionException;
-use Acme\QueuePilot\Actions\ClearQueue;
-use Acme\QueuePilot\Actions\DeleteJob;
-use Acme\QueuePilot\Actions\FlushFailedJobs;
-use Acme\QueuePilot\Actions\PauseQueue;
-use Acme\QueuePilot\Actions\RerunJob;
-use Acme\QueuePilot\Actions\RetryJob;
-use Acme\QueuePilot\JobStatus;
-use Acme\QueuePilot\Models\TrackedJob;
-use Acme\QueuePilot\Tests\Fixtures\FlakyJob;
-use Acme\QueuePilot\Tests\Fixtures\SuccessfulJob;
+use Dossmedaziz\QueuePilot\Actions\ActionException;
+use Dossmedaziz\QueuePilot\Actions\ClearQueue;
+use Dossmedaziz\QueuePilot\Actions\DeleteJob;
+use Dossmedaziz\QueuePilot\Actions\FlushFailedJobs;
+use Dossmedaziz\QueuePilot\Actions\PauseQueue;
+use Dossmedaziz\QueuePilot\Actions\RerunJob;
+use Dossmedaziz\QueuePilot\Actions\RetryJob;
+use Dossmedaziz\QueuePilot\JobStatus;
+use Dossmedaziz\QueuePilot\Models\TrackedJob;
+use Dossmedaziz\QueuePilot\Tests\Fixtures\FlakyJob;
+use Dossmedaziz\QueuePilot\Tests\Fixtures\SuccessfulJob;
 use Illuminate\Support\Facades\DB;
 
 beforeEach(function () {

@@ -1,6 +1,6 @@
 <?php
 
-use Acme\QueuePilot\Support\SerializedParser;
+use Dossmedaziz\QueuePilot\Support\SerializedParser;
 
 enum ParserTestStatus: string
 {

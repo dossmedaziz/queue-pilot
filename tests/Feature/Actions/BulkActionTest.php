@@ -1,10 +1,10 @@
 <?php
 
-use Acme\QueuePilot\Actions\BulkAction;
-use Acme\QueuePilot\Actions\RunBulkAction;
-use Acme\QueuePilot\Jobs\ProcessBulkAction;
-use Acme\QueuePilot\Models\TrackedJob;
-use Acme\QueuePilot\Tests\Fixtures\FlakyJob;
+use Dossmedaziz\QueuePilot\Actions\BulkAction;
+use Dossmedaziz\QueuePilot\Actions\RunBulkAction;
+use Dossmedaziz\QueuePilot\Jobs\ProcessBulkAction;
+use Dossmedaziz\QueuePilot\Models\TrackedJob;
+use Dossmedaziz\QueuePilot\Tests\Fixtures\FlakyJob;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 

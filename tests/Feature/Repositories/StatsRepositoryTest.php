@@ -1,9 +1,9 @@
 <?php
 
-use Acme\QueuePilot\Models\TrackedJob;
-use Acme\QueuePilot\Repositories\JobFilters;
-use Acme\QueuePilot\Repositories\StatsRepository;
-use Acme\QueuePilot\Tracking\MetricsRecorder;
+use Dossmedaziz\QueuePilot\Models\TrackedJob;
+use Dossmedaziz\QueuePilot\Repositories\JobFilters;
+use Dossmedaziz\QueuePilot\Repositories\StatsRepository;
+use Dossmedaziz\QueuePilot\Tracking\MetricsRecorder;
 
 beforeEach(function () {
     $this->freezeTime();

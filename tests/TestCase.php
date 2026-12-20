@@ -1,9 +1,9 @@
 <?php
 
-namespace Acme\QueuePilot\Tests;
+namespace Dossmedaziz\QueuePilot\Tests;
 
-use Acme\QueuePilot\QueuePilot;
-use Acme\QueuePilot\QueuePilotServiceProvider;
+use Dossmedaziz\QueuePilot\QueuePilot;
+use Dossmedaziz\QueuePilot\QueuePilotServiceProvider;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Inertia\ServiceProvider as InertiaServiceProvider;
 use Orchestra\Testbench\Concerns\WithWorkbench;

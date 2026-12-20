@@ -1,10 +1,10 @@
 <?php
 
-namespace Acme\QueuePilot\Http\Requests;
+namespace Dossmedaziz\QueuePilot\Http\Requests;
 
-use Acme\QueuePilot\Actions\BulkAction;
-use Acme\QueuePilot\Repositories\JobFilters;
-use Acme\QueuePilot\Repositories\JobRepository;
+use Dossmedaziz\QueuePilot\Actions\BulkAction;
+use Dossmedaziz\QueuePilot\Repositories\JobFilters;
+use Dossmedaziz\QueuePilot\Repositories\JobRepository;
 use Illuminate\Validation\Rule;
 
 /**

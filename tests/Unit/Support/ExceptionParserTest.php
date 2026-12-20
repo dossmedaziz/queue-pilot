@@ -1,6 +1,6 @@
 <?php
 
-use Acme\QueuePilot\Support\ExceptionParser;
+use Dossmedaziz\QueuePilot\Support\ExceptionParser;
 use Illuminate\Database\RecordsNotFoundException;
 
 it('parses class and message from a stringified exception', function () {

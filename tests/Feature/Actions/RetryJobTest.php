@@ -1,10 +1,10 @@
 <?php
 
-use Acme\QueuePilot\Actions\ActionException;
-use Acme\QueuePilot\Actions\RetryJob;
-use Acme\QueuePilot\JobStatus;
-use Acme\QueuePilot\Models\TrackedJob;
-use Acme\QueuePilot\Tests\Fixtures\FlakyJob;
+use Dossmedaziz\QueuePilot\Actions\ActionException;
+use Dossmedaziz\QueuePilot\Actions\RetryJob;
+use Dossmedaziz\QueuePilot\JobStatus;
+use Dossmedaziz\QueuePilot\Models\TrackedJob;
+use Dossmedaziz\QueuePilot\Tests\Fixtures\FlakyJob;
 use Illuminate\Queue\Events\JobRetryRequested;
 use Illuminate\Support\Facades\Event;
 

@@ -1,5 +1,5 @@
 {
-    "name": "acme/queue-pilot",
+    "name": "dossmedaziz/queue-pilot",
     "description": "A queue monitoring and management dashboard for Laravel, built with React and Inertia. Driver-agnostic job tracking, retries, and live queue inspection.",
     "keywords": [
         "laravel",
@@ -12,9 +12,15 @@
     ],
     "type": "library",
     "license": "MIT",
+    "homepage": "https://github.com/dossmedaziz/queue-pilot",
+    "support": {
+        "issues": "https://github.com/dossmedaziz/queue-pilot/issues",
+        "source": "https://github.com/dossmedaziz/queue-pilot"
+    },
     "authors": [
         {
-            "name": "Acme"
+            "name": "dossmedaziz",
+            "homepage": "https://github.com/dossmedaziz"
         }
     ],
     "require": {
@@ -31,13 +37,13 @@
     },
     "autoload": {
         "psr-4": {
-            "Acme\\QueuePilot\\": "src/",
-            "Acme\\QueuePilot\\Database\\Factories\\": "database/factories/"
+            "Dossmedaziz\\QueuePilot\\": "src/",
+            "Dossmedaziz\\QueuePilot\\Database\\Factories\\": "database/factories/"
         }
     },
     "autoload-dev": {
         "psr-4": {
-            "Acme\\QueuePilot\\Tests\\": "tests/",
+            "Dossmedaziz\\QueuePilot\\Tests\\": "tests/",
             "Workbench\\App\\": "workbench/app/",
             "Workbench\\Database\\Factories\\": "workbench/database/factories/",
             "Workbench\\Database\\Seeders\\": "workbench/database/seeders/"
@@ -46,7 +52,7 @@
     "extra": {
         "laravel": {
             "providers": [
-                "Acme\\QueuePilot\\QueuePilotServiceProvider"
+                "Dossmedaziz\\QueuePilot\\QueuePilotServiceProvider"
             ]
         }
     },

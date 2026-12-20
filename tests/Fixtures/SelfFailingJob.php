@@ -1,6 +1,6 @@
 <?php
 
-namespace Acme\QueuePilot\Tests\Fixtures;
+namespace Dossmedaziz\QueuePilot\Tests\Fixtures;
 
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Queue\Queueable;

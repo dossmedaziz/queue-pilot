@@ -1,9 +1,9 @@
 <?php
 
-namespace Acme\QueuePilot\Http\Resources;
+namespace Dossmedaziz\QueuePilot\Http\Resources;
 
-use Acme\QueuePilot\Models\TrackedJob;
-use Acme\QueuePilot\Support\PayloadPresenter;
+use Dossmedaziz\QueuePilot\Models\TrackedJob;
+use Dossmedaziz\QueuePilot\Support\PayloadPresenter;
 use Illuminate\Http\Request;
 
 /**

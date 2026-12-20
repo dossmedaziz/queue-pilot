@@ -1,6 +1,6 @@
 <?php
 
-namespace Acme\QueuePilot\Support;
+namespace Dossmedaziz\QueuePilot\Support;
 
 /**
  * Replaces the values of sensitive keys in a decoded payload.

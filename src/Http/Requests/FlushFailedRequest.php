@@ -1,6 +1,6 @@
 <?php
 
-namespace Acme\QueuePilot\Http\Requests;
+namespace Dossmedaziz\QueuePilot\Http\Requests;
 
 class FlushFailedRequest extends ManageRequest
 {

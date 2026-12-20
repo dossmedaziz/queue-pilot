@@ -1,10 +1,10 @@
 <?php
 
-namespace Acme\QueuePilot\Models;
+namespace Dossmedaziz\QueuePilot\Models;
 
-use Acme\QueuePilot\Database\Factories\TrackedJobFactory;
-use Acme\QueuePilot\JobStatus;
-use Acme\QueuePilot\QueuePilot;
+use Dossmedaziz\QueuePilot\Database\Factories\TrackedJobFactory;
+use Dossmedaziz\QueuePilot\JobStatus;
+use Dossmedaziz\QueuePilot\QueuePilot;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;

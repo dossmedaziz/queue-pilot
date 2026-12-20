@@ -1,8 +1,8 @@
 <?php
 
-use Acme\QueuePilot\Models\TrackedJob;
-use Acme\QueuePilot\Tests\Fixtures\FlakyJob;
-use Acme\QueuePilot\Tests\TestCase;
+use Dossmedaziz\QueuePilot\Models\TrackedJob;
+use Dossmedaziz\QueuePilot\Tests\Fixtures\FlakyJob;
+use Dossmedaziz\QueuePilot\Tests\TestCase;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\DB;
 

@@ -1,10 +1,10 @@
 <?php
 
-namespace Acme\QueuePilot\Actions;
+namespace Dossmedaziz\QueuePilot\Actions;
 
-use Acme\QueuePilot\Jobs\ProcessBulkAction;
-use Acme\QueuePilot\Models\TrackedJob;
-use Acme\QueuePilot\Support\AuditLog;
+use Dossmedaziz\QueuePilot\Jobs\ProcessBulkAction;
+use Dossmedaziz\QueuePilot\Models\TrackedJob;
+use Dossmedaziz\QueuePilot\Support\AuditLog;
 use Illuminate\Contracts\Bus\Dispatcher as BusDispatcher;
 use Illuminate\Support\Facades\Bus;
 use Psr\Log\LoggerInterface;

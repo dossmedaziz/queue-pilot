@@ -1,9 +1,9 @@
 <?php
 
-namespace Acme\QueuePilot\Http\Middleware;
+namespace Dossmedaziz\QueuePilot\Http\Middleware;
 
-use Acme\QueuePilot\QueuePilot;
 use Closure;
+use Dossmedaziz\QueuePilot\QueuePilot;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
 

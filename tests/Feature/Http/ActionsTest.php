@@ -1,11 +1,11 @@
 <?php
 
-use Acme\QueuePilot\Actions\PauseQueue;
-use Acme\QueuePilot\JobStatus;
-use Acme\QueuePilot\Models\TrackedJob;
-use Acme\QueuePilot\QueuePilot;
-use Acme\QueuePilot\Tests\Fixtures\FlakyJob;
-use Acme\QueuePilot\Tests\Fixtures\SuccessfulJob;
+use Dossmedaziz\QueuePilot\Actions\PauseQueue;
+use Dossmedaziz\QueuePilot\JobStatus;
+use Dossmedaziz\QueuePilot\Models\TrackedJob;
+use Dossmedaziz\QueuePilot\QueuePilot;
+use Dossmedaziz\QueuePilot\Tests\Fixtures\FlakyJob;
+use Dossmedaziz\QueuePilot\Tests\Fixtures\SuccessfulJob;
 use Illuminate\Log\Events\MessageLogged;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Gate;

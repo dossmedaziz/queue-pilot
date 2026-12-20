@@ -1,8 +1,8 @@
 <?php
 
-namespace Acme\QueuePilot\Http\Resources;
+namespace Dossmedaziz\QueuePilot\Http\Resources;
 
-use Acme\QueuePilot\Models\TrackedJob;
+use Dossmedaziz\QueuePilot\Models\TrackedJob;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Illuminate\Support\Str;

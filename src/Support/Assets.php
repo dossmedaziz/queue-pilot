@@ -1,6 +1,6 @@
 <?php
 
-namespace Acme\QueuePilot\Support;
+namespace Dossmedaziz\QueuePilot\Support;
 
 use Illuminate\Support\HtmlString;
 

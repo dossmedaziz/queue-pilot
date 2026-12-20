@@ -1,11 +1,11 @@
 <?php
 
-namespace Acme\QueuePilot\Actions;
+namespace Dossmedaziz\QueuePilot\Actions;
 
-use Acme\QueuePilot\Failed\NativeFailedJobs;
-use Acme\QueuePilot\JobStatus;
-use Acme\QueuePilot\Models\TrackedJob;
-use Acme\QueuePilot\Support\AuditLog;
+use Dossmedaziz\QueuePilot\Failed\NativeFailedJobs;
+use Dossmedaziz\QueuePilot\JobStatus;
+use Dossmedaziz\QueuePilot\Models\TrackedJob;
+use Dossmedaziz\QueuePilot\Support\AuditLog;
 
 /**
  * Delete every failed job (or those that failed more than $hours ago), from

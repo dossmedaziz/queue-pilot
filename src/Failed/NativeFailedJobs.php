@@ -1,12 +1,12 @@
 <?php
 
-namespace Acme\QueuePilot\Failed;
+namespace Dossmedaziz\QueuePilot\Failed;
 
-use Acme\QueuePilot\JobStatus;
-use Acme\QueuePilot\Models\TrackedJob;
-use Acme\QueuePilot\Support\ExceptionParser;
-use Acme\QueuePilot\Support\Truncator;
-use Acme\QueuePilot\Tracking\JobPayload;
+use Dossmedaziz\QueuePilot\JobStatus;
+use Dossmedaziz\QueuePilot\Models\TrackedJob;
+use Dossmedaziz\QueuePilot\Support\ExceptionParser;
+use Dossmedaziz\QueuePilot\Support\Truncator;
+use Dossmedaziz\QueuePilot\Tracking\JobPayload;
 use Illuminate\Contracts\Cache\Repository as Cache;
 use Illuminate\Contracts\Container\Container;
 use Illuminate\Database\UniqueConstraintViolationException;

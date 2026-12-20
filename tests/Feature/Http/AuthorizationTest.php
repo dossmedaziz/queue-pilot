@@ -1,6 +1,6 @@
 <?php
 
-use Acme\QueuePilot\QueuePilot;
+use Dossmedaziz\QueuePilot\QueuePilot;
 use Illuminate\Routing\RouteCollection;
 use Illuminate\Support\Facades\Gate;
 

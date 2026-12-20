@@ -1,8 +1,8 @@
 <?php
 
-use Acme\QueuePilot\Failed\NativeFailedJobs;
-use Acme\QueuePilot\JobStatus;
-use Acme\QueuePilot\Models\TrackedJob;
+use Dossmedaziz\QueuePilot\Failed\NativeFailedJobs;
+use Dossmedaziz\QueuePilot\JobStatus;
+use Dossmedaziz\QueuePilot\Models\TrackedJob;
 use Illuminate\Queue\Failed\DatabaseFailedJobProvider;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Str;

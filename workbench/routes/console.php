@@ -1,6 +1,6 @@
 <?php
 
-use Acme\QueuePilot\QueuePilot;
+use Dossmedaziz\QueuePilot\QueuePilot;
 use Illuminate\Support\Facades\Artisan;
 use Workbench\App\Jobs\ChargeInvoice;
 use Workbench\App\Jobs\GenerateReport;

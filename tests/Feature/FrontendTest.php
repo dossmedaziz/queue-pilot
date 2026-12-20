@@ -1,6 +1,6 @@
 <?php
 
-use Acme\QueuePilot\QueuePilot;
+use Dossmedaziz\QueuePilot\QueuePilot;
 
 it('keeps the typed route list in sync with the registered routes', function () {
     $generated = file_get_contents(dirname(__DIR__, 2).'/resources/js/lib/routes.generated.ts');

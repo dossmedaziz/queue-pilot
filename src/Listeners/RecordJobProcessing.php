@@ -1,8 +1,8 @@
 <?php
 
-namespace Acme\QueuePilot\Listeners;
+namespace Dossmedaziz\QueuePilot\Listeners;
 
-use Acme\QueuePilot\Tracking\JobRecorder;
+use Dossmedaziz\QueuePilot\Tracking\JobRecorder;
 use Illuminate\Queue\Events\JobProcessing;
 
 class RecordJobProcessing

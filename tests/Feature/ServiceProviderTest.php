@@ -1,6 +1,6 @@
 <?php
 
-use Acme\QueuePilot\QueuePilotServiceProvider;
+use Dossmedaziz\QueuePilot\QueuePilotServiceProvider;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\ServiceProvider;
 

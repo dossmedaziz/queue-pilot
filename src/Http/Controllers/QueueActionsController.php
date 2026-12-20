@@ -1,13 +1,13 @@
 <?php
 
-namespace Acme\QueuePilot\Http\Controllers;
+namespace Dossmedaziz\QueuePilot\Http\Controllers;
 
-use Acme\QueuePilot\Actions\ActionException;
-use Acme\QueuePilot\Actions\ClearQueue;
-use Acme\QueuePilot\Actions\PauseQueue;
-use Acme\QueuePilot\Http\Requests\QueueActionRequest;
-use Acme\QueuePilot\QueuePilot;
 use Closure;
+use Dossmedaziz\QueuePilot\Actions\ActionException;
+use Dossmedaziz\QueuePilot\Actions\ClearQueue;
+use Dossmedaziz\QueuePilot\Actions\PauseQueue;
+use Dossmedaziz\QueuePilot\Http\Requests\QueueActionRequest;
+use Dossmedaziz\QueuePilot\QueuePilot;
 use Illuminate\Http\RedirectResponse;
 
 class QueueActionsController

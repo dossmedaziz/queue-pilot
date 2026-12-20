@@ -1,13 +1,13 @@
 <?php
 
-use Acme\QueuePilot\Http\Controllers\DashboardController;
-use Acme\QueuePilot\Http\Controllers\FailedJobsController;
-use Acme\QueuePilot\Http\Controllers\FlushFailedJobsController;
-use Acme\QueuePilot\Http\Controllers\JobActionsController;
-use Acme\QueuePilot\Http\Controllers\JobClassesController;
-use Acme\QueuePilot\Http\Controllers\JobsController;
-use Acme\QueuePilot\Http\Controllers\QueueActionsController;
-use Acme\QueuePilot\Http\Controllers\QueuesController;
+use Dossmedaziz\QueuePilot\Http\Controllers\DashboardController;
+use Dossmedaziz\QueuePilot\Http\Controllers\FailedJobsController;
+use Dossmedaziz\QueuePilot\Http\Controllers\FlushFailedJobsController;
+use Dossmedaziz\QueuePilot\Http\Controllers\JobActionsController;
+use Dossmedaziz\QueuePilot\Http\Controllers\JobClassesController;
+use Dossmedaziz\QueuePilot\Http\Controllers\JobsController;
+use Dossmedaziz\QueuePilot\Http\Controllers\QueueActionsController;
+use Dossmedaziz\QueuePilot\Http\Controllers\QueuesController;
 use Illuminate\Support\Facades\Route;
 
 // Routes are registered inside a group with the "queue-pilot." name prefix,

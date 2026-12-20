@@ -1,10 +1,10 @@
 <?php
 
-namespace Acme\QueuePilot;
+namespace Dossmedaziz\QueuePilot;
 
-use Acme\QueuePilot\Http\Middleware\Authorize;
-use Acme\QueuePilot\Http\Middleware\HandleInertiaRequests;
 use Closure;
+use Dossmedaziz\QueuePilot\Http\Middleware\Authorize;
+use Dossmedaziz\QueuePilot\Http\Middleware\HandleInertiaRequests;
 use Illuminate\Contracts\Http\Kernel as HttpKernel;
 use Illuminate\Http\Request;
 use Illuminate\Routing\MiddlewareNameResolver;

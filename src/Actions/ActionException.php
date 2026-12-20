@@ -1,6 +1,6 @@
 <?php
 
-namespace Acme\QueuePilot\Actions;
+namespace Dossmedaziz\QueuePilot\Actions;
 
 use RuntimeException;
 

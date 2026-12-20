@@ -1,9 +1,9 @@
 <?php
 
-namespace Acme\QueuePilot\Http\Controllers;
+namespace Dossmedaziz\QueuePilot\Http\Controllers;
 
-use Acme\QueuePilot\Failed\NativeFailedJobs;
-use Acme\QueuePilot\Repositories\StatsRepository;
+use Dossmedaziz\QueuePilot\Failed\NativeFailedJobs;
+use Dossmedaziz\QueuePilot\Repositories\StatsRepository;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Inertia\Response;

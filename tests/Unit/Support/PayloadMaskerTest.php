@@ -1,6 +1,6 @@
 <?php
 
-use Acme\QueuePilot\Support\PayloadMasker;
+use Dossmedaziz\QueuePilot\Support\PayloadMasker;
 
 it('masks sensitive keys at any depth, case-insensitively', function () {
     $masker = new PayloadMasker(['password', 'api_key']);

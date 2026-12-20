@@ -1,9 +1,9 @@
 <?php
 
-namespace Acme\QueuePilot\Jobs;
+namespace Dossmedaziz\QueuePilot\Jobs;
 
-use Acme\QueuePilot\Actions\BulkAction;
-use Acme\QueuePilot\Actions\RunBulkAction;
+use Dossmedaziz\QueuePilot\Actions\BulkAction;
+use Dossmedaziz\QueuePilot\Actions\RunBulkAction;
 use Illuminate\Bus\Batchable;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;

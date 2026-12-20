@@ -1,6 +1,6 @@
 <?php
 
-namespace Acme\QueuePilot\Http\Requests;
+namespace Dossmedaziz\QueuePilot\Http\Requests;
 
 /**
  * Retry / re-run a single job, optionally onto another queue.

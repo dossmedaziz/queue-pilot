@@ -1,6 +1,6 @@
 <?php
 
-namespace Acme\QueuePilot\Support;
+namespace Dossmedaziz\QueuePilot\Support;
 
 /**
  * Parses the class and message out of a stringified exception, as stored in

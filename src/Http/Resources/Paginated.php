@@ -1,6 +1,6 @@
 <?php
 
-namespace Acme\QueuePilot\Http\Resources;
+namespace Dossmedaziz\QueuePilot\Http\Resources;
 
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Http\Resources\Json\JsonResource;

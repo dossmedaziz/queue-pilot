@@ -1,6 +1,6 @@
 <?php
 
-namespace Acme\QueuePilot\Inspectors;
+namespace Dossmedaziz\QueuePilot\Inspectors;
 
 /**
  * Reads live state straight from a queue backend.

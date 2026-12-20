@@ -1,11 +1,11 @@
 <?php
 
-namespace Acme\QueuePilot\Repositories;
+namespace Dossmedaziz\QueuePilot\Repositories;
 
-use Acme\QueuePilot\Inspectors\InspectorManager;
-use Acme\QueuePilot\JobStatus;
-use Acme\QueuePilot\Models\TrackedJob;
-use Acme\QueuePilot\Support\Sql;
+use Dossmedaziz\QueuePilot\Inspectors\InspectorManager;
+use Dossmedaziz\QueuePilot\JobStatus;
+use Dossmedaziz\QueuePilot\Models\TrackedJob;
+use Dossmedaziz\QueuePilot\Support\Sql;
 use Illuminate\Database\Connection;
 use Illuminate\Support\Carbon;
 

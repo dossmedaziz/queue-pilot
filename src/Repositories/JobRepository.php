@@ -1,8 +1,8 @@
 <?php
 
-namespace Acme\QueuePilot\Repositories;
+namespace Dossmedaziz\QueuePilot\Repositories;
 
-use Acme\QueuePilot\Models\TrackedJob;
+use Dossmedaziz\QueuePilot\Models\TrackedJob;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Collection;

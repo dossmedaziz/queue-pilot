@@ -1,8 +1,8 @@
 <?php
 
-use Acme\QueuePilot\Models\TrackedJob;
-use Acme\QueuePilot\QueuePilot;
-use Acme\QueuePilot\Tests\Fixtures\SuccessfulJob;
+use Dossmedaziz\QueuePilot\Models\TrackedJob;
+use Dossmedaziz\QueuePilot\QueuePilot;
+use Dossmedaziz\QueuePilot\Tests\Fixtures\SuccessfulJob;
 use Illuminate\Queue\QueueManager;
 use Illuminate\Support\Facades\DB;
 use Inertia\Testing\AssertableInertia as Page;

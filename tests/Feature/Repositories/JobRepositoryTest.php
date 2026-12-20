@@ -1,8 +1,8 @@
 <?php
 
-use Acme\QueuePilot\Models\TrackedJob;
-use Acme\QueuePilot\Repositories\JobFilters;
-use Acme\QueuePilot\Repositories\JobRepository;
+use Dossmedaziz\QueuePilot\Models\TrackedJob;
+use Dossmedaziz\QueuePilot\Repositories\JobFilters;
+use Dossmedaziz\QueuePilot\Repositories\JobRepository;
 
 function filter(array $input): array
 {

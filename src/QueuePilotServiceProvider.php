@@ -1,21 +1,21 @@
 <?php
 
-namespace Acme\QueuePilot;
+namespace Dossmedaziz\QueuePilot;
 
-use Acme\QueuePilot\Failed\NativeFailedJobs;
-use Acme\QueuePilot\Inspectors\InspectorManager;
-use Acme\QueuePilot\Listeners\RecordJobExceptionOccurred;
-use Acme\QueuePilot\Listeners\RecordJobFailed;
-use Acme\QueuePilot\Listeners\RecordJobProcessed;
-use Acme\QueuePilot\Listeners\RecordJobProcessing;
-use Acme\QueuePilot\Listeners\RecordJobQueued;
-use Acme\QueuePilot\Listeners\RecordJobReleasedAfterException;
-use Acme\QueuePilot\Repositories\JobRepository;
-use Acme\QueuePilot\Repositories\StatsRepository;
-use Acme\QueuePilot\Support\Assets;
-use Acme\QueuePilot\Support\PayloadMasker;
-use Acme\QueuePilot\Tracking\JobRecorder;
-use Acme\QueuePilot\Tracking\MetricsRecorder;
+use Dossmedaziz\QueuePilot\Failed\NativeFailedJobs;
+use Dossmedaziz\QueuePilot\Inspectors\InspectorManager;
+use Dossmedaziz\QueuePilot\Listeners\RecordJobExceptionOccurred;
+use Dossmedaziz\QueuePilot\Listeners\RecordJobFailed;
+use Dossmedaziz\QueuePilot\Listeners\RecordJobProcessed;
+use Dossmedaziz\QueuePilot\Listeners\RecordJobProcessing;
+use Dossmedaziz\QueuePilot\Listeners\RecordJobQueued;
+use Dossmedaziz\QueuePilot\Listeners\RecordJobReleasedAfterException;
+use Dossmedaziz\QueuePilot\Repositories\JobRepository;
+use Dossmedaziz\QueuePilot\Repositories\StatsRepository;
+use Dossmedaziz\QueuePilot\Support\Assets;
+use Dossmedaziz\QueuePilot\Support\PayloadMasker;
+use Dossmedaziz\QueuePilot\Tracking\JobRecorder;
+use Dossmedaziz\QueuePilot\Tracking\MetricsRecorder;
 use Illuminate\Contracts\Events\Dispatcher;
 use Illuminate\Queue\Events\JobExceptionOccurred;
 use Illuminate\Queue\Events\JobFailed;

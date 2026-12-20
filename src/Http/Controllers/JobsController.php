@@ -1,18 +1,18 @@
 <?php
 
-namespace Acme\QueuePilot\Http\Controllers;
+namespace Dossmedaziz\QueuePilot\Http\Controllers;
 
-use Acme\QueuePilot\Actions\DeleteJob;
-use Acme\QueuePilot\Actions\RerunJob;
-use Acme\QueuePilot\Actions\RetryJob;
-use Acme\QueuePilot\Failed\NativeFailedJobs;
-use Acme\QueuePilot\Http\Controllers\Concerns\ListsJobs;
-use Acme\QueuePilot\Http\Resources\JobDetailResource;
-use Acme\QueuePilot\Http\Resources\JobResource;
-use Acme\QueuePilot\JobStatus;
-use Acme\QueuePilot\QueuePilot;
-use Acme\QueuePilot\Repositories\JobFilters;
-use Acme\QueuePilot\Repositories\JobRepository;
+use Dossmedaziz\QueuePilot\Actions\DeleteJob;
+use Dossmedaziz\QueuePilot\Actions\RerunJob;
+use Dossmedaziz\QueuePilot\Actions\RetryJob;
+use Dossmedaziz\QueuePilot\Failed\NativeFailedJobs;
+use Dossmedaziz\QueuePilot\Http\Controllers\Concerns\ListsJobs;
+use Dossmedaziz\QueuePilot\Http\Resources\JobDetailResource;
+use Dossmedaziz\QueuePilot\Http\Resources\JobResource;
+use Dossmedaziz\QueuePilot\JobStatus;
+use Dossmedaziz\QueuePilot\QueuePilot;
+use Dossmedaziz\QueuePilot\Repositories\JobFilters;
+use Dossmedaziz\QueuePilot\Repositories\JobRepository;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Inertia\Response;

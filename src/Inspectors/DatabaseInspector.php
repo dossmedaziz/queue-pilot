@@ -1,6 +1,6 @@
 <?php
 
-namespace Acme\QueuePilot\Inspectors;
+namespace Dossmedaziz\QueuePilot\Inspectors;
 
 use Illuminate\Database\ConnectionInterface;
 use Illuminate\Database\Query\Builder;

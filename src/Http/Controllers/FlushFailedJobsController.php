@@ -1,10 +1,10 @@
 <?php
 
-namespace Acme\QueuePilot\Http\Controllers;
+namespace Dossmedaziz\QueuePilot\Http\Controllers;
 
-use Acme\QueuePilot\Actions\FlushFailedJobs;
-use Acme\QueuePilot\Http\Requests\FlushFailedRequest;
-use Acme\QueuePilot\QueuePilot;
+use Dossmedaziz\QueuePilot\Actions\FlushFailedJobs;
+use Dossmedaziz\QueuePilot\Http\Requests\FlushFailedRequest;
+use Dossmedaziz\QueuePilot\QueuePilot;
 use Illuminate\Http\RedirectResponse;
 
 class FlushFailedJobsController

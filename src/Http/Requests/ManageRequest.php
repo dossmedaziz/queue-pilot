@@ -1,8 +1,8 @@
 <?php
 
-namespace Acme\QueuePilot\Http\Requests;
+namespace Dossmedaziz\QueuePilot\Http\Requests;
 
-use Acme\QueuePilot\QueuePilot;
+use Dossmedaziz\QueuePilot\QueuePilot;
 use Illuminate\Foundation\Http\FormRequest;
 
 /**

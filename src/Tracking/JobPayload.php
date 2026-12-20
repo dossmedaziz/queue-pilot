@@ -1,6 +1,6 @@
 <?php
 
-namespace Acme\QueuePilot\Tracking;
+namespace Dossmedaziz\QueuePilot\Tracking;
 
 use Illuminate\Support\Carbon;
 

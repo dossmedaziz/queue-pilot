@@ -17,6 +17,6 @@ class WorkbenchServiceProvider extends ServiceProvider
         // viewQueuePilot gate already lets everyone in. To try the
         // read-only mode, uncomment:
         //
-        // \Acme\QueuePilot\QueuePilot::authManage(fn () => false);
+        // \Dossmedaziz\QueuePilot\QueuePilot::authManage(fn () => false);
     }
 }

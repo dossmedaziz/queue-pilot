@@ -1,12 +1,12 @@
 <?php
 
-namespace Acme\QueuePilot\Http\Controllers;
+namespace Dossmedaziz\QueuePilot\Http\Controllers;
 
-use Acme\QueuePilot\Actions\ClearQueue;
-use Acme\QueuePilot\Actions\PauseQueue;
-use Acme\QueuePilot\Inspectors\InspectorManager;
-use Acme\QueuePilot\QueuePilot;
-use Acme\QueuePilot\Repositories\StatsRepository;
+use Dossmedaziz\QueuePilot\Actions\ClearQueue;
+use Dossmedaziz\QueuePilot\Actions\PauseQueue;
+use Dossmedaziz\QueuePilot\Inspectors\InspectorManager;
+use Dossmedaziz\QueuePilot\QueuePilot;
+use Dossmedaziz\QueuePilot\Repositories\StatsRepository;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Inertia\Response;

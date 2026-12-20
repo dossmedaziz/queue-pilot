@@ -1,19 +1,19 @@
 <?php
 
-namespace Acme\QueuePilot\Http\Controllers;
+namespace Dossmedaziz\QueuePilot\Http\Controllers;
 
-use Acme\QueuePilot\Actions\ActionException;
-use Acme\QueuePilot\Actions\DeleteJob;
-use Acme\QueuePilot\Actions\RerunJob;
-use Acme\QueuePilot\Actions\RetryJob;
-use Acme\QueuePilot\Actions\RunBulkAction;
-use Acme\QueuePilot\Http\Requests\BulkActionRequest;
-use Acme\QueuePilot\Http\Requests\JobActionRequest;
-use Acme\QueuePilot\Http\Requests\ManageRequest;
-use Acme\QueuePilot\JobStatus;
-use Acme\QueuePilot\Models\TrackedJob;
-use Acme\QueuePilot\QueuePilot;
-use Acme\QueuePilot\Repositories\JobRepository;
+use Dossmedaziz\QueuePilot\Actions\ActionException;
+use Dossmedaziz\QueuePilot\Actions\DeleteJob;
+use Dossmedaziz\QueuePilot\Actions\RerunJob;
+use Dossmedaziz\QueuePilot\Actions\RetryJob;
+use Dossmedaziz\QueuePilot\Actions\RunBulkAction;
+use Dossmedaziz\QueuePilot\Http\Requests\BulkActionRequest;
+use Dossmedaziz\QueuePilot\Http\Requests\JobActionRequest;
+use Dossmedaziz\QueuePilot\Http\Requests\ManageRequest;
+use Dossmedaziz\QueuePilot\JobStatus;
+use Dossmedaziz\QueuePilot\Models\TrackedJob;
+use Dossmedaziz\QueuePilot\QueuePilot;
+use Dossmedaziz\QueuePilot\Repositories\JobRepository;
 use Illuminate\Http\RedirectResponse;
 
 class JobActionsController

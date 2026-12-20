@@ -1,12 +1,12 @@
 <?php
 
-namespace Acme\QueuePilot\Actions;
+namespace Dossmedaziz\QueuePilot\Actions;
 
-use Acme\QueuePilot\JobStatus;
-use Acme\QueuePilot\Models\TrackedJob;
-use Acme\QueuePilot\Support\RetryPayload;
-use Acme\QueuePilot\Support\SerializedParser;
-use Acme\QueuePilot\Support\Truncator;
+use Dossmedaziz\QueuePilot\JobStatus;
+use Dossmedaziz\QueuePilot\Models\TrackedJob;
+use Dossmedaziz\QueuePilot\Support\RetryPayload;
+use Dossmedaziz\QueuePilot\Support\SerializedParser;
+use Dossmedaziz\QueuePilot\Support\Truncator;
 use Illuminate\Contracts\Foundation\Application;
 use Illuminate\Queue\QueueManager;
 use Illuminate\Support\Str;

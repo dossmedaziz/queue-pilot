@@ -1,8 +1,8 @@
 <?php
 
-namespace Acme\QueuePilot\Support;
+namespace Dossmedaziz\QueuePilot\Support;
 
-use Acme\QueuePilot\Models\TrackedJob;
+use Dossmedaziz\QueuePilot\Models\TrackedJob;
 
 /**
  * Prepares a stored payload for display: decoded, with the serialized job

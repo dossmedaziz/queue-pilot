@@ -1,6 +1,6 @@
 <?php
 
-namespace Acme\QueuePilot\Inspectors;
+namespace Dossmedaziz\QueuePilot\Inspectors;
 
 /**
  * Fallback for drivers with nothing to inspect (sync, null, unknown drivers).

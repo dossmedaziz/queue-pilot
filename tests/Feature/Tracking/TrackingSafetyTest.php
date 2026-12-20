@@ -1,9 +1,9 @@
 <?php
 
-use Acme\QueuePilot\Models\TrackedJob;
-use Acme\QueuePilot\Tests\Fixtures\FailingJob;
-use Acme\QueuePilot\Tests\Fixtures\SuccessfulJob;
-use Acme\QueuePilot\Tracking\MetricsRecorder;
+use Dossmedaziz\QueuePilot\Models\TrackedJob;
+use Dossmedaziz\QueuePilot\Tests\Fixtures\FailingJob;
+use Dossmedaziz\QueuePilot\Tests\Fixtures\SuccessfulJob;
+use Dossmedaziz\QueuePilot\Tracking\MetricsRecorder;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Schema;
@@ -34,7 +34,7 @@ it('does not track anything when disabled', function () {
 });
 
 it('ignores configured job classes, with wildcards', function () {
-    config()->set('queue-pilot.ignore.jobs', ['Acme\QueuePilot\Tests\Fixtures\Succ*']);
+    config()->set('queue-pilot.ignore.jobs', ['Dossmedaziz\QueuePilot\Tests\Fixtures\Succ*']);
 
     SuccessfulJob::dispatch();
     FailingJob::dispatch();

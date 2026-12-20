@@ -1,11 +1,11 @@
 <?php
 
-use Acme\QueuePilot\JobStatus;
-use Acme\QueuePilot\Models\TrackedJob;
-use Acme\QueuePilot\Tests\Fixtures\FailingJob;
-use Acme\QueuePilot\Tests\Fixtures\ReleasingJob;
-use Acme\QueuePilot\Tests\Fixtures\SelfFailingJob;
-use Acme\QueuePilot\Tests\Fixtures\SuccessfulJob;
+use Dossmedaziz\QueuePilot\JobStatus;
+use Dossmedaziz\QueuePilot\Models\TrackedJob;
+use Dossmedaziz\QueuePilot\Tests\Fixtures\FailingJob;
+use Dossmedaziz\QueuePilot\Tests\Fixtures\ReleasingJob;
+use Dossmedaziz\QueuePilot\Tests\Fixtures\SelfFailingJob;
+use Dossmedaziz\QueuePilot\Tests\Fixtures\SuccessfulJob;
 use Illuminate\Queue\Events\JobExceptionOccurred;
 use Illuminate\Queue\Events\JobProcessing;
 use Illuminate\Queue\Events\JobQueued;

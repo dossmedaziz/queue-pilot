@@ -1,13 +1,13 @@
 <?php
 
-namespace Acme\QueuePilot\Http\Controllers;
+namespace Dossmedaziz\QueuePilot\Http\Controllers;
 
-use Acme\QueuePilot\Failed\NativeFailedJobs;
-use Acme\QueuePilot\Http\Controllers\Concerns\ListsJobs;
-use Acme\QueuePilot\JobStatus;
-use Acme\QueuePilot\Repositories\JobFilters;
-use Acme\QueuePilot\Repositories\JobRepository;
-use Acme\QueuePilot\Repositories\StatsRepository;
+use Dossmedaziz\QueuePilot\Failed\NativeFailedJobs;
+use Dossmedaziz\QueuePilot\Http\Controllers\Concerns\ListsJobs;
+use Dossmedaziz\QueuePilot\JobStatus;
+use Dossmedaziz\QueuePilot\Repositories\JobFilters;
+use Dossmedaziz\QueuePilot\Repositories\JobRepository;
+use Dossmedaziz\QueuePilot\Repositories\StatsRepository;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Inertia\Response;

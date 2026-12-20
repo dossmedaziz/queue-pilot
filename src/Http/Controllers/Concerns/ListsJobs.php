@@ -1,12 +1,12 @@
 <?php
 
-namespace Acme\QueuePilot\Http\Controllers\Concerns;
+namespace Dossmedaziz\QueuePilot\Http\Controllers\Concerns;
 
-use Acme\QueuePilot\Http\Resources\JobResource;
-use Acme\QueuePilot\Http\Resources\Paginated;
-use Acme\QueuePilot\JobStatus;
-use Acme\QueuePilot\Repositories\JobFilters;
-use Acme\QueuePilot\Repositories\JobRepository;
+use Dossmedaziz\QueuePilot\Http\Resources\JobResource;
+use Dossmedaziz\QueuePilot\Http\Resources\Paginated;
+use Dossmedaziz\QueuePilot\JobStatus;
+use Dossmedaziz\QueuePilot\Repositories\JobFilters;
+use Dossmedaziz\QueuePilot\Repositories\JobRepository;
 use Inertia\Inertia;
 
 /**

@@ -1,9 +1,9 @@
 <?php
 
-namespace Acme\QueuePilot\Database\Factories;
+namespace Dossmedaziz\QueuePilot\Database\Factories;
 
-use Acme\QueuePilot\JobStatus;
-use Acme\QueuePilot\Models\TrackedJob;
+use Dossmedaziz\QueuePilot\JobStatus;
+use Dossmedaziz\QueuePilot\Models\TrackedJob;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Str;
 

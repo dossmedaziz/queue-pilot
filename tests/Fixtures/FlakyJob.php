@@ -1,6 +1,6 @@
 <?php
 
-namespace Acme\QueuePilot\Tests\Fixtures;
+namespace Dossmedaziz\QueuePilot\Tests\Fixtures;
 
 use DateTimeInterface;
 use Illuminate\Contracts\Queue\ShouldQueue;
