@@ -2,9 +2,10 @@
 
 namespace Dossmedaziz\QueuePilot\Repositories;
 
+use Carbon\CarbonInterface;
 use Dossmedaziz\QueuePilot\JobStatus;
 use Dossmedaziz\QueuePilot\QueuePilot;
-use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Date;
 use Throwable;
 
 /**
@@ -40,8 +41,8 @@ final class JobFilters
         public readonly ?string $tag = null,
         public readonly ?string $exception = null,
         public readonly string $dateField = 'queued_at',
-        public readonly ?Carbon $from = null,
-        public readonly ?Carbon $to = null,
+        public readonly ?CarbonInterface $from = null,
+        public readonly ?CarbonInterface $to = null,
         public readonly ?int $runtimeGt = null,
         public readonly ?string $sort = null,
         public readonly string $direction = 'desc',
@@ -181,7 +182,7 @@ final class JobFilters
         return $value === '' ? null : $value;
     }
 
-    private static function date(mixed $value, bool $endOfDay): ?Carbon
+    private static function date(mixed $value, bool $endOfDay): ?CarbonInterface
     {
         $value = self::string($value);
 
@@ -193,7 +194,7 @@ final class JobFilters
         // (what the user sees); queries need the app timezone, which is how
         // the timestamps are stored.
         try {
-            $date = Carbon::parse($value, QueuePilot::timezone());
+            $date = Date::parse($value, QueuePilot::timezone());
         } catch (Throwable) {
             return null;
         }

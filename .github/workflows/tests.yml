@@ -64,6 +64,14 @@ jobs:
           REDIS_HOST: 127.0.0.1
           REDIS_PORT: 6379
 
+      - name: Run tests with immutable dates
+        if: matrix.php == '8.4' && matrix.laravel == '13.*' && matrix.inertia == '3.*'
+        run: vendor/bin/pest --ci
+        env:
+          QUEUE_PILOT_IMMUTABLE_DATES: 1
+          REDIS_HOST: 127.0.0.1
+          REDIS_PORT: 6379
+
   databases:
     name: ${{ matrix.name }}
     runs-on: ubuntu-latest

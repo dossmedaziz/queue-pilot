@@ -5,7 +5,7 @@ namespace Dossmedaziz\QueuePilot\Inspectors;
 use Dossmedaziz\QueuePilot\Support\Savepoint;
 use Illuminate\Database\ConnectionInterface;
 use Illuminate\Database\Query\Builder;
-use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Date;
 use Throwable;
 
 /**
@@ -26,7 +26,7 @@ class DatabaseInspector implements QueueInspector
     public function size(string $queue): QueueSize
     {
         try {
-            $now = Carbon::now()->getTimestamp();
+            $now = Date::now()->getTimestamp();
 
             $row = Savepoint::run($this->db, fn () => $this->table()
                 ->where('queue', $queue)
@@ -60,8 +60,8 @@ class DatabaseInspector implements QueueInspector
                 ->get(['payload', 'attempts', 'reserved_at', 'available_at', 'created_at']))
                 ->map(fn ($row) => PendingJob::fromPayload(
                     (string) $row->payload,
-                    availableAt: Carbon::createFromTimestamp((int) $row->available_at, date_default_timezone_get()),
-                    queuedAt: Carbon::createFromTimestamp((int) $row->created_at, date_default_timezone_get()),
+                    availableAt: Date::createFromTimestamp((int) $row->available_at, date_default_timezone_get()),
+                    queuedAt: Date::createFromTimestamp((int) $row->created_at, date_default_timezone_get()),
                     attempts: (int) $row->attempts,
                     reserved: $row->reserved_at !== null,
                 ))

@@ -3,7 +3,7 @@
 namespace Dossmedaziz\QueuePilot\Inspectors;
 
 use Illuminate\Queue\RedisQueue;
-use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Date;
 use Throwable;
 
 /**
@@ -59,7 +59,7 @@ class RedisInspector implements QueueInspector
                 foreach ($delayed as $raw => $score) {
                     $jobs[] = PendingJob::fromPayload(
                         (string) $raw,
-                        availableAt: Carbon::createFromTimestamp((int) $score, date_default_timezone_get()),
+                        availableAt: Date::createFromTimestamp((int) $score, date_default_timezone_get()),
                     );
                 }
             }

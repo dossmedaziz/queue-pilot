@@ -2,6 +2,7 @@
 
 namespace Dossmedaziz\QueuePilot\Models;
 
+use Carbon\CarbonInterface;
 use Dossmedaziz\QueuePilot\Database\Factories\TrackedJobFactory;
 use Dossmedaziz\QueuePilot\JobStatus;
 use Dossmedaziz\QueuePilot\QueuePilot;
@@ -11,7 +12,6 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
-use Illuminate\Support\Carbon;
 
 /**
  * @property int $id
@@ -28,18 +28,18 @@ use Illuminate\Support\Carbon;
  * @property string|null $exception_class
  * @property string|null $exception_message
  * @property string|null $exception_trace
- * @property Carbon|null $queued_at
- * @property Carbon|null $available_at
- * @property Carbon|null $started_at
- * @property Carbon|null $finished_at
- * @property Carbon|null $failed_at
+ * @property CarbonInterface|null $queued_at
+ * @property CarbonInterface|null $available_at
+ * @property CarbonInterface|null $started_at
+ * @property CarbonInterface|null $finished_at
+ * @property CarbonInterface|null $failed_at
  * @property int|null $runtime_ms
  * @property int|null $memory_peak
  * @property string|null $worker_host
  * @property int|null $worker_pid
  * @property string|null $retried_from_uuid
- * @property Carbon|null $created_at
- * @property Carbon|null $updated_at
+ * @property CarbonInterface|null $created_at
+ * @property CarbonInterface|null $updated_at
  * @property-read int|null $wait_ms
  */
 class TrackedJob extends Model

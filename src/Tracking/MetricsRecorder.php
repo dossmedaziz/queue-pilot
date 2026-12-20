@@ -2,10 +2,10 @@
 
 namespace Dossmedaziz\QueuePilot\Tracking;
 
+use Carbon\CarbonInterface;
 use Dossmedaziz\QueuePilot\QueuePilot;
 use Illuminate\Contracts\Config\Repository as Config;
 use Illuminate\Database\DatabaseManager;
-use Illuminate\Support\Carbon;
 use Illuminate\Support\Str;
 
 /**
@@ -23,7 +23,7 @@ class MetricsRecorder
         return (bool) $this->config->get('queue-pilot.metrics.enabled', true);
     }
 
-    public function record(string $queue, string $jobClass, Carbon $at, int $runtimeMs, bool $failed): void
+    public function record(string $queue, string $jobClass, CarbonInterface $at, int $runtimeMs, bool $failed): void
     {
         if (! $this->enabled()) {
             return;

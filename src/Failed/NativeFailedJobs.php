@@ -2,6 +2,7 @@
 
 namespace Dossmedaziz\QueuePilot\Failed;
 
+use Carbon\CarbonInterface;
 use Dossmedaziz\QueuePilot\JobStatus;
 use Dossmedaziz\QueuePilot\Models\TrackedJob;
 use Dossmedaziz\QueuePilot\Support\ExceptionParser;
@@ -12,7 +13,7 @@ use Illuminate\Contracts\Container\Container;
 use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Queue\Failed\DatabaseFailedJobProvider;
 use Illuminate\Queue\Failed\FailedJobProviderInterface;
-use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Str;
 use Psr\Log\LoggerInterface;
 use Throwable;
@@ -315,14 +316,14 @@ class NativeFailedJobs
         return is_string($uuid) && $uuid !== '' ? $uuid : null;
     }
 
-    protected function parseDate(mixed $value): ?Carbon
+    protected function parseDate(mixed $value): ?CarbonInterface
     {
         if ($value === null || $value === '') {
             return null;
         }
 
         try {
-            return is_numeric($value) ? Carbon::createFromTimestamp((int) $value, date_default_timezone_get()) : Carbon::parse((string) $value);
+            return is_numeric($value) ? Date::createFromTimestamp((int) $value, date_default_timezone_get()) : Date::parse((string) $value);
         } catch (Throwable) {
             return null;
         }

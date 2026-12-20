@@ -2,12 +2,12 @@
 
 namespace Dossmedaziz\QueuePilot\Actions;
 
+use Carbon\CarbonInterface;
 use Dossmedaziz\QueuePilot\Failed\NativeFailedJobs;
 use Dossmedaziz\QueuePilot\JobStatus;
 use Dossmedaziz\QueuePilot\Models\TrackedJob;
 use Dossmedaziz\QueuePilot\QueuePilot;
 use Illuminate\Database\DatabaseManager;
-use Illuminate\Support\Carbon;
 
 /**
  * Delete tracked jobs past their retention (queue-pilot.retention, per
@@ -94,7 +94,7 @@ class PruneJobs
      *
      * @param  array<string, int>  $keep  UUIDs (as keys) never to delete.
      */
-    protected function pruneStatus(string $status, Carbon $cutoff, array $keep, int $chunkSize): int
+    protected function pruneStatus(string $status, CarbonInterface $cutoff, array $keep, int $chunkSize): int
     {
         $before = $cutoff->format(TrackedJob::DATE_FORMAT);
         $deleted = 0;
@@ -127,7 +127,7 @@ class PruneJobs
         return $deleted;
     }
 
-    protected function pruneMetrics(Carbon $cutoff, int $chunkSize): int
+    protected function pruneMetrics(CarbonInterface $cutoff, int $chunkSize): int
     {
         $table = fn () => $this->db->connection(QueuePilot::connection())->table('queue_pilot_metrics');
         $before = $cutoff->format('Y-m-d H:i:s');

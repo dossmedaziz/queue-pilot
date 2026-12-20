@@ -2,12 +2,13 @@
 
 namespace Dossmedaziz\QueuePilot\Repositories;
 
+use Carbon\CarbonInterface;
 use Dossmedaziz\QueuePilot\Inspectors\InspectorManager;
 use Dossmedaziz\QueuePilot\JobStatus;
 use Dossmedaziz\QueuePilot\Models\TrackedJob;
 use Dossmedaziz\QueuePilot\Support\Sql;
 use Illuminate\Database\Connection;
-use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Date;
 
 /**
  * Aggregates for the dashboard, queue and failure views.
@@ -89,7 +90,7 @@ class StatsRepository
         }
 
         foreach ($this->rawSeries($from, $config['unit']) as [$time, $processed, $failed]) {
-            $ts = Carbon::parse($time)->getTimestamp();
+            $ts = Date::parse($time)->getTimestamp();
             $bucket = $from->getTimestamp() + intdiv($ts - $from->getTimestamp(), $step) * $step;
 
             if (isset($buckets[$bucket])) {
@@ -101,7 +102,7 @@ class StatsRepository
         $series = [];
 
         foreach ($buckets as $timestamp => $counts) {
-            $series[] = ['time' => Carbon::createFromTimestamp($timestamp, $now->getTimezone())->toIso8601String()] + $counts;
+            $series[] = ['time' => Date::createFromTimestamp($timestamp, $now->getTimezone())->toIso8601String()] + $counts;
         }
 
         return $series;
@@ -183,7 +184,7 @@ class StatsRepository
                 'exception_class' => $row->exception_class,
                 'exception_message' => $row->exception_message,
                 'count' => (int) $row->aggregate,
-                'last_failed_at' => $row->last_failed_at ? Carbon::parse($row->last_failed_at)->toIso8601String() : null,
+                'last_failed_at' => $row->last_failed_at ? Date::parse($row->last_failed_at)->toIso8601String() : null,
             ])
             ->values()
             ->all();
@@ -229,7 +230,7 @@ class StatsRepository
     /**
      * @return iterable<array{0: string, 1: int, 2: int}>
      */
-    protected function rawSeries(Carbon $from, string $unit): iterable
+    protected function rawSeries(CarbonInterface $from, string $unit): iterable
     {
         $db = $this->connection();
 
@@ -264,7 +265,7 @@ class StatsRepository
         return TrackedJob::query()->getConnection();
     }
 
-    protected function date(Carbon $date): string
+    protected function date(CarbonInterface $date): string
     {
         return $date->format(TrackedJob::DATE_FORMAT);
     }

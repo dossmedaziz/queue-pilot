@@ -2,8 +2,8 @@
 
 namespace Dossmedaziz\QueuePilot\Inspectors;
 
+use Carbon\CarbonInterface;
 use Dossmedaziz\QueuePilot\Tracking\JobPayload;
-use Illuminate\Support\Carbon;
 use JsonSerializable;
 
 /**
@@ -16,12 +16,12 @@ final class PendingJob implements JsonSerializable
         public readonly string $displayName,
         public readonly string $jobClass,
         public readonly int $attempts,
-        public readonly ?Carbon $availableAt = null,
-        public readonly ?Carbon $queuedAt = null,
+        public readonly ?CarbonInterface $availableAt = null,
+        public readonly ?CarbonInterface $queuedAt = null,
         public readonly bool $reserved = false,
     ) {}
 
-    public static function fromPayload(string $raw, ?Carbon $availableAt = null, ?Carbon $queuedAt = null, ?int $attempts = null, bool $reserved = false): ?self
+    public static function fromPayload(string $raw, ?CarbonInterface $availableAt = null, ?CarbonInterface $queuedAt = null, ?int $attempts = null, bool $reserved = false): ?self
     {
         $payload = JobPayload::fromJson($raw);
 

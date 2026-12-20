@@ -2,6 +2,7 @@
 
 namespace Dossmedaziz\QueuePilot\Tracking;
 
+use Carbon\CarbonInterface;
 use Closure;
 use DateInterval;
 use DateTimeInterface;
@@ -18,7 +19,7 @@ use Illuminate\Queue\Events\JobProcessed;
 use Illuminate\Queue\Events\JobProcessing;
 use Illuminate\Queue\Events\JobQueued;
 use Illuminate\Queue\Events\JobReleasedAfterException;
-use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Str;
 use Psr\Log\LoggerInterface;
 use Throwable;
@@ -245,7 +246,7 @@ class JobRecorder
     /**
      * @return array<string, mixed>
      */
-    protected function failureAttributes(Job $job, Throwable $exception, string $uuid, Carbon $now): array
+    protected function failureAttributes(Job $job, Throwable $exception, string $uuid, CarbonInterface $now): array
     {
         return [
             'status' => JobStatus::Failed->value,
@@ -362,7 +363,7 @@ class JobRecorder
         return is_string($payload) ? $payload : null;
     }
 
-    protected function availableAt(JobQueued $event, Carbon $now): Carbon
+    protected function availableAt(JobQueued $event, CarbonInterface $now): CarbonInterface
     {
         $delay = property_exists($event, 'delay') ? $event->delay : null;
 
@@ -371,7 +372,7 @@ class JobRecorder
         }
 
         return match (true) {
-            $delay instanceof DateTimeInterface => Carbon::instance($delay),
+            $delay instanceof DateTimeInterface => Date::instance($delay),
             $delay instanceof DateInterval => $now->copy()->add($delay),
             is_numeric($delay) && $delay > 0 => $now->copy()->addSeconds((int) $delay),
             default => $now->copy(),
@@ -435,7 +436,7 @@ class JobRecorder
         return JobPayload::fromJson($job->getRawBody())?->jobClass() ?? $job->resolveName();
     }
 
-    protected function runtimeFor(string $uuid, Carbon $now, bool $forget = true): ?int
+    protected function runtimeFor(string $uuid, CarbonInterface $now, bool $forget = true): ?int
     {
         if (isset($this->startedAt[$uuid])) {
             $runtime = (int) round((hrtime(true) - $this->startedAt[$uuid]) / 1e6);
@@ -453,7 +454,7 @@ class JobRecorder
             return null;
         }
 
-        return max(0, (int) round(Carbon::parse($startedAt)->diffInMilliseconds($now)));
+        return max(0, (int) round(Date::parse($startedAt)->diffInMilliseconds($now)));
     }
 
     protected function forgetStart(string $uuid): void
@@ -482,7 +483,7 @@ class JobRecorder
         return $attributes + ['created_at' => $now, 'updated_at' => $now];
     }
 
-    protected function date(?Carbon $date): ?string
+    protected function date(?CarbonInterface $date): ?string
     {
         return $date?->format(TrackedJob::DATE_FORMAT);
     }

@@ -91,6 +91,10 @@ and the project adheres to [Semantic Versioning](https://semver.org/).
   pruning, commands, configuration reference, FAQ and contributing guide.
 
 ### Fixed
+- Apps that use immutable dates (`Date::use(CarbonImmutable::class)`, as
+  Laravel's starter kits do): the dashboard no longer fails with a TypeError,
+  and jobs are tracked again (every tracking write failed silently). Dates now
+  come from the `Date` facade and are typed as `CarbonInterface`.
 - PostgreSQL: searching the jobs list for text that isn't a UUID, and opening
   an unknown job, no longer fail on the `uuid` column (unknown jobs are a 404).
 - PostgreSQL: a failed tracking write, retry push, bulk batch or queue

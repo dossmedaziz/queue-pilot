@@ -2,9 +2,11 @@
 
 namespace Dossmedaziz\QueuePilot\Tests;
 
+use Carbon\CarbonImmutable;
 use Dossmedaziz\QueuePilot\QueuePilot;
 use Dossmedaziz\QueuePilot\QueuePilotServiceProvider;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Date;
 use Inertia\ServiceProvider as InertiaServiceProvider;
 use Orchestra\Testbench\Concerns\WithWorkbench;
 use Orchestra\Testbench\TestCase as Orchestra;
@@ -19,6 +21,20 @@ abstract class TestCase extends Orchestra
         parent::setUp();
 
         QueuePilot::flushState();
+
+        // Many apps (including Laravel's starter kits) call
+        // Date::use(CarbonImmutable::class); QUEUE_PILOT_IMMUTABLE_DATES=1
+        // runs the whole suite that way.
+        if (env('QUEUE_PILOT_IMMUTABLE_DATES')) {
+            Date::use(CarbonImmutable::class);
+        }
+    }
+
+    protected function tearDown(): void
+    {
+        Date::useDefault();
+
+        parent::tearDown();
     }
 
     protected function getPackageProviders($app): array

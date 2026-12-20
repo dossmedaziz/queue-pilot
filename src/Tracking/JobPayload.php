@@ -2,7 +2,8 @@
 
 namespace Dossmedaziz\QueuePilot\Tracking;
 
-use Illuminate\Support\Carbon;
+use Carbon\CarbonInterface;
+use Illuminate\Support\Facades\Date;
 
 /**
  * Read-only view over a decoded Laravel queue payload.
@@ -87,10 +88,10 @@ final class JobPayload
     /**
      * When the job was created (Laravel adds "createdAt" on recent versions).
      */
-    public function createdAt(): ?Carbon
+    public function createdAt(): ?CarbonInterface
     {
         $createdAt = $this->data['createdAt'] ?? null;
 
-        return is_numeric($createdAt) ? Carbon::createFromTimestamp((int) $createdAt, date_default_timezone_get()) : null;
+        return is_numeric($createdAt) ? Date::createFromTimestamp((int) $createdAt, date_default_timezone_get()) : null;
     }
 }
