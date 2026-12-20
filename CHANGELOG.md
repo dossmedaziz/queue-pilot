@@ -97,6 +97,10 @@ and the project adheres to [Semantic Versioning](https://semver.org/).
   inspection no longer aborts a transaction the job or the caller has open
   (they run in a savepoint).
 - The legacy `database` failed-job provider is no longer queried by UUID.
+- MySQL/MariaDB: flushing failed jobs no longer fails (error 1093, an update
+  with a subquery on the same table); it now works in chunks.
+- MySQL/MariaDB: live sizes of `database` queues work (an alias was the
+  reserved word `delayed`).
 
 ### Changed
 - Requires `laravel/framework` instead of individual `illuminate/*`

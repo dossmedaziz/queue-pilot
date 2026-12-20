@@ -31,17 +31,18 @@ class DatabaseInspector implements QueueInspector
             $row = Savepoint::run($this->db, fn () => $this->table()
                 ->where('queue', $queue)
                 ->selectRaw(
-                    'sum(case when reserved_at is null and available_at <= ? then 1 else 0 end) as pending, '.
-                    'sum(case when reserved_at is null and available_at > ? then 1 else 0 end) as delayed, '.
-                    'sum(case when reserved_at is not null then 1 else 0 end) as reserved',
+                    // "delayed" is a reserved word in MySQL: suffix the aliases.
+                    'sum(case when reserved_at is null and available_at <= ? then 1 else 0 end) as pending_count, '.
+                    'sum(case when reserved_at is null and available_at > ? then 1 else 0 end) as delayed_count, '.
+                    'sum(case when reserved_at is not null then 1 else 0 end) as reserved_count',
                     [$now, $now],
                 )
                 ->first());
 
             return new QueueSize(
-                pending: (int) ($row->pending ?? 0),
-                delayed: (int) ($row->delayed ?? 0),
-                reserved: (int) ($row->reserved ?? 0),
+                pending: (int) ($row->pending_count ?? 0),
+                delayed: (int) ($row->delayed_count ?? 0),
+                reserved: (int) ($row->reserved_count ?? 0),
             );
         } catch (Throwable $e) {
             return QueueSize::unavailable($e->getMessage());

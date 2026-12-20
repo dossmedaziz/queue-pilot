@@ -26,11 +26,17 @@ class FlushFailedJobs
             ->where('status', JobStatus::Failed->value)
             ->when($hours !== null, fn ($query) => $query->where('failed_at', '<', now()->subHours((int) $hours)));
 
-        TrackedJob::query()
-            ->whereIn('retried_from_uuid', (clone $failed)->select('uuid'))
-            ->update(['retried_from_uuid' => null]);
+        // In chunks, by id: MySQL can't update a table with a subquery on
+        // that same table, and one huge DELETE would lock it for long.
+        $deleted = 0;
 
-        $deleted = $failed->delete();
+        $failed->select(['id', 'uuid'])->chunkById(1000, function ($jobs) use (&$deleted) {
+            TrackedJob::query()
+                ->whereIn('retried_from_uuid', $jobs->pluck('uuid')->all())
+                ->update(['retried_from_uuid' => null]);
+
+            $deleted += TrackedJob::query()->whereKey($jobs->pluck('id')->all())->delete();
+        });
 
         $this->audit->record('failed.flush', ['hours' => $hours, 'deleted' => $deleted]);
 
